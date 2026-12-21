@@ -1,0 +1,90 @@
+/* O trilho: a barra fina da esquerda. No computador, só ícones (o nome aparece ao passar o
+   mouse); no celular, vira uma gaveta com os nomes escritos. */
+
+.trilho {
+  position: relative; z-index: 6;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  padding: .75rem 0 1rem;
+  background: linear-gradient(180deg, rgb(12 11 30 / .85), rgb(9 8 24 / .9));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-right: 1px solid var(--borda);
+}
+.trilho-alma { width: 38px; height: 38px; flex: none; margin: .1rem 0 .5rem; }
+.trilho-lugares { display: flex; flex-direction: column; gap: .4rem; }
+
+.trilho-botao {
+  position: relative; width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 14px; background: transparent; color: var(--texto-3);
+  transition: color .2s, background-color .2s;
+}
+.trilho-botao svg { width: 21px; height: 21px; }
+.trilho-botao span { display: none; }
+.trilho-botao:hover { color: var(--texto); background: rgb(255 255 255 / .05); }
+.trilho-botao[aria-pressed="true"] { color: var(--ciano); background: rgb(111 227 255 / .08); }
+.trilho-botao[aria-pressed="true"]::before { /* marca de onde você está */
+  content: ""; position: absolute; left: -12px; top: 10px; bottom: 10px; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--ciano); box-shadow: 0 0 12px var(--ciano);
+}
+.trilho-botao::after { /* o nome, ao passar o mouse */
+  content: attr(data-rotulo);
+  position: absolute; left: calc(100% + 12px); top: 50%; z-index: 10;
+  padding: .3rem .65rem; border-radius: 8px; white-space: nowrap; pointer-events: none;
+  background: var(--vidro-forte); border: 1px solid var(--borda); color: var(--texto); font-size: .8rem;
+  opacity: 0; transform: translate(-4px, -50%); transition: opacity .2s, transform .2s;
+}
+.trilho-botao:hover::after, .trilho-botao:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+.trilho-botao[aria-pressed="true"]::after { display: none; }
+
+/* ---------- conta ---------- */
+.trilho-conta { position: relative; margin-top: auto; }
+.avatar { /* a inicial do nome; o brilho respira com a alma */
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 600 .95rem/1 var(--fonte-titulo); color: #07061a;
+  background: radial-gradient(circle at 30% 25%, var(--claro), var(--ciano) 42%, var(--violeta));
+  box-shadow: 0 0 0 2px var(--fundo), 0 0 0 3px rgb(111 227 255 / .35), 0 0 calc(8px + 8px * var(--respiro)) rgb(111 227 255 / .25);
+  transition: box-shadow .3s;
+}
+.avatar[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--fundo), 0 0 0 3px var(--ciano), 0 0 20px rgb(111 227 255 / .4); }
+
+.menu-da-conta {
+  position: absolute; left: calc(100% + 14px); bottom: 0; z-index: 10;
+  min-width: 230px; padding: .4rem; border-radius: 16px; background: var(--vidro-forte);
+  animation: surgir .25s ease-out both;
+}
+.menu-da-conta-nome {
+  display: flex; flex-direction: column; gap: .1rem;
+  padding: .55rem .75rem .65rem; margin-bottom: .3rem; border-bottom: 1px solid var(--borda);
+  font-size: .9rem; font-weight: 600; overflow-wrap: anywhere;
+}
+.menu-da-conta-nome small { color: var(--texto-3); font-size: .72rem; font-weight: 400; }
+.menu-da-conta button {
+  width: 100%; display: flex; align-items: center; gap: .65rem;
+  padding: .6rem .75rem; border: 0; border-radius: 10px;
+  background: transparent; color: var(--texto-2); font-size: .9rem; text-align: left;
+  transition: color .2s, background-color .2s;
+}
+.menu-da-conta button:hover, .menu-da-conta button:focus-visible { background: rgb(111 227 255 / .08); color: var(--texto); }
+.menu-da-conta svg { width: 17px; height: 17px; flex: none; }
+#sair:hover { color: var(--vermelho); }
+
+.fundo-do-trilho { position: fixed; inset: 0; z-index: 7; background: rgb(4 3 12 / .55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+
+/* ---------- celular: gaveta com os nomes ---------- */
+@media (max-width: 720px) {
+  .trilho {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 8; width: 250px;
+    align-items: stretch; padding: 1rem .75rem;
+    transform: translateX(-102%); visibility: hidden;
+    transition: transform .4s var(--mola), visibility 0s linear .4s;
+  }
+  .trilho-aberto .trilho { transform: none; visibility: visible; transition: transform .4s var(--mola); }
+  .trilho-alma { margin-left: .2rem; }
+  .trilho-lugares { gap: .25rem; }
+  .trilho-botao { width: 100%; display: flex; justify-content: flex-start; gap: .8rem; padding: 0 .85rem; font-size: .95rem; }
+  .trilho-botao span { display: inline; }
+  .trilho-botao::after { display: none; }
+  .trilho-botao[aria-pressed="true"]::before { left: -.75rem; }
+  .menu-da-conta { left: 0; bottom: calc(100% + 10px); }
+}

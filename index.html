@@ -2,89 +2,239 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0f0c1b">
+  <meta name="theme-color" content="#09081a">
   <title>Oráculo</title>
   <link rel="icon" href="icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="estilo.css">
-  <script src="chat.js" defer></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/alma.css">
+  <link rel="stylesheet" href="css/entrada.css">
+  <link rel="stylesheet" href="css/conversa.css">
+  <link rel="stylesheet" href="css/painel.css">
+  <link rel="stylesheet" href="css/trilho.css">
+  <!-- a ordem importa: cada arquivo usa os de cima; conta.js liga tudo no fim -->
+  <script src="js/base.js" defer></script>
+  <script src="js/texto.js" defer></script>
+  <script src="js/alma.js" defer></script>
+  <script src="js/conversa.js" defer></script>
+  <script src="js/painel.js" defer></script>
+  <script src="js/trilho.js" defer></script>
+  <script src="js/conta.js" defer></script>
 </head>
-<body>
-  <!-- o olho, desenhado uma vez e reaproveitado -->
-  <svg class="desenhos" width="0" height="0" aria-hidden="true">
-    <symbol id="olho" viewBox="0 0 23 23" shape-rendering="crispEdges">
-      <path class="anel" d="M11 1h1v1h-1zM11 21h1v1h-1zM4 3h1v1h-1zM18 3h1v1h-1zM4 19h1v1h-1zM18 19h1v1h-1zM1 11h1v1h-1zM21 11h1v1h-1z"/>
-      <path class="contorno" d="M8 7h7v1h-7zM6 8h11v1h-11zM5 9h2v1h-2zM16 9h2v1h-2zM4 10h2v1h-2zM17 10h2v1h-2zM3 11h2v1h-2zM18 11h2v1h-2zM4 12h2v1h-2zM17 12h2v1h-2zM5 13h2v1h-2zM16 13h2v1h-2zM6 14h11v1h-11zM8 15h7v1h-7z"/>
-      <g class="iris">
-        <path class="pupila" d="M10 9h3v1h-3zM9 10h5v1h-5zM9 11h5v1h-5zM9 12h5v1h-5zM10 13h3v1h-3z"/>
-        <path class="brilho" d="M12 10h2v1h-2zM12 11h1v1h-1z"/>
-      </g>
-    </symbol>
+<body data-alma="repouso">
+  <!-- o céu: névoa, fagulhas e grão de filme, atrás de tudo -->
+  <canvas id="nevoa" class="ceu nevoa" aria-hidden="true"></canvas>
+  <canvas id="ceu" class="ceu" aria-hidden="true"></canvas>
+  <canvas id="grao" class="ceu grao" aria-hidden="true"></canvas>
+  <div class="vinheta" aria-hidden="true"></div>
+
+  <!-- cores da alma e ícones, desenhados uma vez e usados em toda a tela -->
+  <svg class="definicoes" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-halo">
+        <stop offset="0" class="c-alma" stop-opacity=".55"/>
+        <stop offset=".45" class="c-violeta" stop-opacity=".18"/>
+        <stop offset="1" class="c-violeta" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g-iris" cx=".42" cy=".38" r=".7">
+        <stop offset="0" class="c-claro"/>
+        <stop offset=".35" class="c-alma"/>
+        <stop offset=".78" class="c-violeta"/>
+        <stop offset="1" class="c-indigo"/>
+      </radialGradient>
+    </defs>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-parar" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-alma" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5M12 20.5A8.5 8.5 0 0 1 3.5 12"/></g></symbol>
+    <symbol id="i-memoria" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="17" r="2.4"/><path d="M7.7 8.2 10.6 15M16.6 7.5l-3.3 7.6M8 7h8"/></g></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="m11 11 8-8M16 6l2.5 2.5M14 8l2 2"/></g></symbol>
+    <symbol id="i-sair" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 16.5 5.5 12 10 7.5M5.5 12H15"/></g></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-descer" viewBox="0 0 24 24"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-banco" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></g></symbol>
+    <symbol id="i-mundo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5"/></g></symbol>
+    <symbol id="i-sem-banco" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4.5v9"/><circle cx="12" cy="18.5" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 15 15.8 4.8a2 2 0 0 1 2.9 0l.5.5a2 2 0 0 1 0 2.9L9 18.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-confirmar" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-esquecer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 3"><circle cx="12" cy="12" r="7.5"/></g><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4.5 7h15M4.5 12h15M4.5 17h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mais"viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   </svg>
 
+  <!-- entrada -->
   <main id="entrada" class="entrada" hidden>
-    <svg class="olho grande"><use href="#olho"/></svg>
-    <h1>Oráculo</h1>
-    <p class="lema">pergunte aos seus dados</p>
-    <form id="formulario-de-entrada" class="formulario">
-      <label for="nome">Usuário</label>
-      <input id="nome" name="nome" autocomplete="username" autocapitalize="none" required>
-      <label for="senha">Senha</label>
-      <input id="senha" name="senha" type="password" autocomplete="current-password" required>
-      <fieldset id="campos-de-conta" hidden disabled>
-        <label for="repetir">Repita a senha</label>
-        <input id="repetir" type="password" autocomplete="new-password" required>
-        <label for="convite">Código do convite</label>
-        <input id="convite" name="convite" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-        <p class="dica">A senha precisa de pelo menos 10 caracteres.</p>
-      </fieldset>
-      <button type="submit">Entrar</button>
-      <p id="erro-de-entrada" class="erro" role="alert"></p>
-      <button id="alternar" type="button" class="link">Criar conta</button>
-    </form>
+    <div class="entrada-conteudo">
+      <div id="alma-da-entrada" class="lugar-da-alma grande"></div>
+      <h1 class="marca-grande">Oráculo</h1>
+      <p class="lema">pergunte aos seus dados</p>
+      <form id="formulario-de-entrada" class="cartao vidro formulario">
+        <label for="nome">E-mail</label>
+        <input id="nome" name="nome" class="campo" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" class="campo" type="password" autocomplete="current-password" required>
+        <fieldset id="campos-de-conta" hidden disabled>
+          <label for="repetir">Repita a senha</label>
+          <input id="repetir" class="campo" type="password" autocomplete="new-password" required>
+          <label for="convite">Código do convite</label>
+          <input id="convite" name="convite" class="campo" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <p class="dica">A senha precisa de pelo menos 10 caracteres.</p>
+        </fieldset>
+        <button type="submit" class="botao-principal">Entrar</button>
+        <p id="erro-de-entrada" class="erro" role="alert"></p>
+        <button id="alternar" type="button" class="link">Criar conta</button>
+      </form>
+    </div>
   </main>
 
-  <div id="chat" class="chat" hidden>
-    <header>
-      <svg class="olho"><use href="#olho"/></svg>
-      <div class="marca">
-        <strong>Oráculo</strong>
-        <span>somente leitura</span>
+  <!-- chat -->
+  <div id="chat" class="app" hidden>
+    <!-- trilho: a barra fina da esquerda. Em cima, os lugares do Oráculo; embaixo, a sua conta -->
+    <nav id="trilho" class="trilho" aria-label="Navegação">
+      <div id="alma-do-trilho" class="lugar-da-alma trilho-alma brilhante"></div>
+      <div class="trilho-lugares">
+        <button id="abrir-alma" type="button" class="trilho-botao" aria-label="Alma" data-rotulo="Alma"><svg aria-hidden="true"><use href="#i-alma"/></svg><span>Alma</span></button>
+        <button id="abrir-memoria" type="button" class="trilho-botao" aria-label="Memória" data-rotulo="Memória"><svg aria-hidden="true"><use href="#i-memoria"/></svg><span>Memória</span></button>
       </div>
-      <button id="trocar-senha" type="button" class="discreto">Senha</button>
-      <button id="sair" type="button" class="discreto">Sair</button>
-    </header>
+      <div class="trilho-conta">
+        <button id="abrir-conta" type="button" class="avatar" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-da-conta" aria-label="Sua conta"></button>
+        <div id="menu-da-conta" class="menu-da-conta vidro" role="menu" hidden>
+          <p class="menu-da-conta-nome"><span id="nome-da-conta"></span><small>sua conta</small></p>
+          <button id="trocar-senha" type="button" role="menuitem"><svg aria-hidden="true"><use href="#i-chave"/></svg>Trocar senha</button>
+          <button id="sair" type="button" role="menuitem"><svg aria-hidden="true"><use href="#i-sair"/></svg>Sair</button>
+        </div>
+      </div>
+    </nav>
+    <div id="fundo-do-trilho" class="fundo-do-trilho" hidden></div>
 
-    <div id="rolagem" class="rolagem">
-      <ol id="conversa" aria-live="polite"></ol>
-      <ul id="sugestoes" class="sugestoes">
-        <li><button type="button">Que dados você consegue ver?</button></li>
-        <li><button type="button">O que você sabe fazer?</button></li>
-        <li><button type="button">Me ajuda a escrever uma mensagem</button></li>
-      </ul>
+    <div class="principal">
+      <header class="topo">
+        <button id="abrir-trilho" type="button" class="botao-vidro redondo so-celular" aria-label="Abrir menu" aria-controls="trilho" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <div class="identidade">
+          <strong class="marca">Oráculo</strong>
+          <span class="selo-leitura" title="O Oráculo só lê os dados da empresa: nunca altera.">somente leitura</span>
+        </div>
+      </header>
+
+      <div class="corpo">
+        <section class="palco">
+          <div id="rolagem" class="rolagem">
+            <div id="inicio" class="inicio">
+              <div id="alma-do-inicio" class="lugar-da-alma grande"></div>
+              <p id="saudacao" class="saudacao"></p>
+              <ul id="sugestoes" class="sugestoes">
+                <li><button type="button" class="vidro">Que dados você consegue ver?</button></li>
+                <li><button type="button" class="vidro">Quantas tabelas tem o banco?</button></li>
+                <li><button type="button" class="vidro">O que você sabe fazer?</button></li>
+                <li><button type="button" class="vidro">Me ajuda a escrever uma mensagem</button></li>
+              </ul>
+            </div>
+            <ol id="conversa" class="conversa" aria-live="polite"></ol>
+          </div>
+
+          <div class="base">
+            <button id="ao-fim" type="button" class="botao-vidro redondo ao-fim" aria-label="Voltar ao fim da conversa" hidden><svg aria-hidden="true"><use href="#i-descer"/></svg></button>
+            <ul id="menu-de-comandos" class="menu-de-comandos vidro" role="listbox" aria-label="Comandos" hidden></ul>
+            <form id="caixa" class="caixa vidro">
+              <textarea id="campo" rows="1" maxlength="2000" placeholder="Pergunte algo ou digite /" aria-label="Sua pergunta"
+                role="combobox" aria-autocomplete="list" aria-controls="menu-de-comandos" aria-expanded="false"></textarea>
+              <button id="enviar" type="submit" class="botao-luz" aria-label="Enviar">
+                <svg class="icone-enviar" aria-hidden="true"><use href="#i-enviar"/></svg>
+                <svg class="icone-parar" aria-hidden="true"><use href="#i-parar"/></svg>
+              </button>
+            </form>
+            <p class="rodape">O Oráculo pode errar. Confira números importantes na consulta.<span id="aviso-quieto" class="aviso-quieto" hidden> · modo quieto</span></p>
+          </div>
+        </section>
+
+        <!-- o núcleo: alma e memória -->
+        <aside id="painel" class="painel" data-aba="alma" aria-labelledby="titulo-do-painel" inert>
+          <div class="painel-membrana" aria-hidden="true"></div>
+
+          <header class="painel-topo">
+            <div id="alma-do-painel" class="lugar-da-alma painel-nucleo brilhante"></div>
+            <div>
+              <h2 id="titulo-do-painel">Núcleo</h2>
+              <p id="painel-papel" class="painel-papel"></p>
+            </div>
+            <button id="fechar-painel" type="button" class="botao-vidro redondo" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+          </header>
+
+          <div class="abas" role="tablist" aria-label="Partes do núcleo">
+            <button id="aba-alma" type="button" role="tab" aria-controls="parte-alma" aria-selected="true"><svg aria-hidden="true"><use href="#i-alma"/></svg>Alma</button>
+            <button id="aba-memoria" type="button" role="tab" aria-controls="parte-memoria" aria-selected="false"><svg aria-hidden="true"><use href="#i-memoria"/></svg>Memória</button>
+          </div>
+
+          <div class="painel-rolagem">
+            <section id="parte-alma" class="parte" role="tabpanel" aria-labelledby="aba-alma">
+              <div class="parte-topo">
+                <p class="parte-intro">Quem o Oráculo é e como fala. É igual para todas as pessoas.</p>
+                <button type="button" class="botao-vidro pequeno so-admin" data-editar="alma" hidden><svg aria-hidden="true"><use href="#i-editar"/></svg><span>Editar</span></button>
+              </div>
+              <div id="alma-secoes" class="veia"></div>
+              <div id="alma-edicao" class="edicao" hidden>
+                <textarea id="alma-editor" class="editor" rows="18" maxlength="4000" aria-label="Texto da alma"></textarea>
+                <div class="edicao-acoes"><button id="alma-salvar" type="button" class="botao-principal pequeno">Salvar alma</button></div>
+              </div>
+            </section>
+
+            <section id="parte-memoria" class="parte" role="tabpanel" aria-labelledby="aba-memoria" hidden>
+              <div class="escolha-de-pessoa so-admin" hidden>
+                <label for="memoria-pessoa">Memória de</label>
+                <select id="memoria-pessoa"></select>
+              </div>
+              <p id="memoria-dono" class="parte-intro"></p>
+
+              <div>
+                <h3 class="grupo-titulo">Fatos <span id="contagem-fatos" class="contagem"></span></h3>
+                <ul id="memoria-fatos" class="capsulas"></ul>
+              </div>
+              <div>
+                <h3 class="grupo-titulo">Jeitos <span id="contagem-jeitos" class="contagem"></span></h3>
+                <ul id="memoria-jeitos" class="capsulas jeitos"></ul>
+              </div>
+              <form id="memoria-nova" class="semear so-admin" hidden>
+                <select id="memoria-tipo" aria-label="Tipo"><option value="fato">Fato</option><option value="jeito">Jeito</option></select>
+                <input id="memoria-texto" maxlength="150" placeholder="Algo novo para lembrar" aria-label="Nova lembrança" required>
+                <button type="submit" class="botao-luz" aria-label="Guardar"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>
+              </form>
+
+              <div class="separador" aria-hidden="true"></div>
+              <div class="parte-topo">
+                <h3 class="grupo-titulo">Anotações</h3>
+                <button type="button" class="botao-vidro pequeno so-admin" data-editar="anotacoes" hidden><svg aria-hidden="true"><use href="#i-editar"/></svg><span>Editar</span></button>
+              </div>
+              <p class="parte-intro">Escritas à mão. Também são iguais para todas as pessoas.</p>
+              <div id="anotacoes-secoes" class="veia"></div>
+              <div id="anotacoes-edicao" class="edicao" hidden>
+                <textarea id="anotacoes-editor" class="editor" rows="12" maxlength="4000" aria-label="Texto das anotações"></textarea>
+                <div class="edicao-acoes"><button id="anotacoes-salvar" type="button" class="botao-principal pequeno">Salvar anotações</button></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="painel-recado">
+            <p id="painel-feito" class="nota memoria" role="status"></p>
+            <p id="painel-erro" class="erro" role="alert"></p>
+          </div>
+        </aside>
+      </div>
     </div>
-
-    <form id="caixa" class="caixa">
-      <textarea id="campo" rows="1" maxlength="2000" placeholder="Pergunte ao Oráculo" aria-label="Sua pergunta"></textarea>
-      <button id="enviar" type="submit" aria-label="Enviar">
-        <svg class="icone-enviar" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h1v1h-1zM2 1h3v1h-3zM1 2h5v1h-5zM0 3h7v1h-7zM2 4h3v1h-3zM2 5h3v1h-3zM2 6h3v1h-3z" fill="currentColor"/></svg>
-        <svg class="icone-parar" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h5v5H1z" fill="currentColor"/></svg>
-      </button>
-    </form>
-    <p class="rodape">O Oráculo pode errar. Confira números importantes na consulta.</p>
   </div>
-  <dialog id="troca-de-senha" aria-labelledby="titulo-da-troca">
+
+  <p id="recado" class="recado vidro" role="status" hidden></p>
+
+  <dialog id="troca-de-senha" class="vidro" aria-labelledby="titulo-da-troca">
     <form id="formulario-de-senha" class="formulario">
       <h2 id="titulo-da-troca">Trocar senha</h2>
       <label for="atual">Senha atual</label>
-      <input id="atual" name="atual" type="password" autocomplete="current-password" required>
+      <input id="atual" name="atual" class="campo" type="password" autocomplete="current-password" required>
       <label for="nova">Senha nova (10 ou mais)</label>
-      <input id="nova" name="nova" type="password" autocomplete="new-password" minlength="10" required>
+      <input id="nova" name="nova" class="campo" type="password" autocomplete="new-password" minlength="10" required>
       <label for="repetir-nova">Repita a nova</label>
-      <input id="repetir-nova" type="password" autocomplete="new-password" required>
+      <input id="repetir-nova" class="campo" type="password" autocomplete="new-password" required>
       <p id="erro-de-senha" class="erro" role="alert"></p>
-      <button type="submit">Salvar</button>
+      <button type="submit" class="botao-principal">Salvar</button>
       <button id="cancelar-senha" type="button" class="link">Cancelar</button>
     </form>
   </dialog>

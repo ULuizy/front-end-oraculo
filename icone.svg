@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges">
-  <path fill="#0f0c1b" d="M0 0h23v23H0z"/>
-  <path fill="#af87ff" d="M8 7h7v1h-7zM6 8h11v1h-11zM5 9h2v1h-2zM16 9h2v1h-2zM4 10h2v1h-2zM17 10h2v1h-2zM3 11h2v1h-2zM18 11h2v1h-2zM4 12h2v1h-2zM17 12h2v1h-2zM5 13h2v1h-2zM16 13h2v1h-2zM6 14h11v1h-11zM8 15h7v1h-7z"/>
-  <path fill="#5fd7d7" d="M10 9h3v1h-3zM9 10h5v1h-5zM9 11h5v1h-5zM9 12h5v1h-5zM10 13h3v1h-3z"/>
-  <path fill="#0f0c1b" d="M12 10h2v1h-2zM12 11h1v1h-1z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <defs>
+    <radialGradient id="halo"><stop offset="0" stop-color="#6fe3ff" stop-opacity=".5"/><stop offset="1" stop-color="#9682ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="iris" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#eafcff"/><stop offset=".35" stop-color="#6fe3ff"/><stop offset=".78" stop-color="#9682ff"/><stop offset="1" stop-color="#6062e6"/></radialGradient>
+  </defs>
+  <circle r="50" fill="#09081a"/>
+  <circle r="48" fill="url(#halo)"/>
+  <circle r="40" fill="none" stroke="#6fe3ff" stroke-width="2" stroke-dasharray="6 9 22 7" opacity=".6"/>
+  <circle r="27" fill="url(#iris)"/>
+  <circle r="10" fill="#05040e"/>
+  <circle cx="-3.5" cy="-3.5" r="3" fill="#fff" opacity=".85"/>
 </svg>
