@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f0c1b">
+  <title>Oráculo</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="chat.js" defer></script>
+</head>
+<body>
+  <!-- o olho, desenhado uma vez e reaproveitado -->
+  <svg class="desenhos" width="0" height="0" aria-hidden="true">
+    <symbol id="olho" viewBox="0 0 23 23" shape-rendering="crispEdges">
+      <path class="anel" d="M11 1h1v1h-1zM11 21h1v1h-1zM4 3h1v1h-1zM18 3h1v1h-1zM4 19h1v1h-1zM18 19h1v1h-1zM1 11h1v1h-1zM21 11h1v1h-1z"/>
+      <path class="contorno" d="M8 7h7v1h-7zM6 8h11v1h-11zM5 9h2v1h-2zM16 9h2v1h-2zM4 10h2v1h-2zM17 10h2v1h-2zM3 11h2v1h-2zM18 11h2v1h-2zM4 12h2v1h-2zM17 12h2v1h-2zM5 13h2v1h-2zM16 13h2v1h-2zM6 14h11v1h-11zM8 15h7v1h-7z"/>
+      <g class="iris">
+        <path class="pupila" d="M10 9h3v1h-3zM9 10h5v1h-5zM9 11h5v1h-5zM9 12h5v1h-5zM10 13h3v1h-3z"/>
+        <path class="brilho" d="M12 10h2v1h-2zM12 11h1v1h-1z"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <main id="entrada" class="entrada" hidden>
+    <svg class="olho grande"><use href="#olho"/></svg>
+    <h1>Oráculo</h1>
+    <p class="lema">pergunte aos seus dados</p>
+    <form id="formulario-de-entrada" class="formulario">
+      <label for="nome">Usuário</label>
+      <input id="nome" name="nome" autocomplete="username" autocapitalize="none" required>
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      <fieldset id="campos-de-conta" hidden disabled>
+        <label for="repetir">Repita a senha</label>
+        <input id="repetir" type="password" autocomplete="new-password" required>
+        <label for="convite">Código do convite</label>
+        <input id="convite" name="convite" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <p class="dica">A senha precisa de pelo menos 10 caracteres.</p>
+      </fieldset>
+      <button type="submit">Entrar</button>
+      <p id="erro-de-entrada" class="erro" role="alert"></p>
+      <button id="alternar" type="button" class="link">Criar conta</button>
+    </form>
+  </main>
+
+  <div id="chat" class="chat" hidden>
+    <header>
+      <svg class="olho"><use href="#olho"/></svg>
+      <div class="marca">
+        <strong>Oráculo</strong>
+        <span>somente leitura</span>
+      </div>
+      <button id="trocar-senha" type="button" class="discreto">Senha</button>
+      <button id="sair" type="button" class="discreto">Sair</button>
+    </header>
+
+    <div id="rolagem" class="rolagem">
+      <ol id="conversa" aria-live="polite"></ol>
+      <ul id="sugestoes" class="sugestoes">
+        <li><button type="button">Que dados você consegue ver?</button></li>
+        <li><button type="button">O que você sabe fazer?</button></li>
+        <li><button type="button">Me ajuda a escrever uma mensagem</button></li>
+      </ul>
+    </div>
+
+    <form id="caixa" class="caixa">
+      <textarea id="campo" rows="1" maxlength="2000" placeholder="Pergunte ao Oráculo" aria-label="Sua pergunta"></textarea>
+      <button id="enviar" type="submit" aria-label="Enviar">
+        <svg class="icone-enviar" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h1v1h-1zM2 1h3v1h-3zM1 2h5v1h-5zM0 3h7v1h-7zM2 4h3v1h-3zM2 5h3v1h-3zM2 6h3v1h-3z" fill="currentColor"/></svg>
+        <svg class="icone-parar" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h5v5H1z" fill="currentColor"/></svg>
+      </button>
+    </form>
+    <p class="rodape">O Oráculo pode errar. Confira números importantes na consulta.</p>
+  </div>
+  <dialog id="troca-de-senha" aria-labelledby="titulo-da-troca">
+    <form id="formulario-de-senha" class="formulario">
+      <h2 id="titulo-da-troca">Trocar senha</h2>
+      <label for="atual">Senha atual</label>
+      <input id="atual" name="atual" type="password" autocomplete="current-password" required>
+      <label for="nova">Senha nova (10 ou mais)</label>
+      <input id="nova" name="nova" type="password" autocomplete="new-password" minlength="10" required>
+      <label for="repetir-nova">Repita a nova</label>
+      <input id="repetir-nova" type="password" autocomplete="new-password" required>
+      <p id="erro-de-senha" class="erro" role="alert"></p>
+      <button type="submit">Salvar</button>
+      <button id="cancelar-senha" type="button" class="link">Cancelar</button>
+    </form>
+  </dialog>
+</body>
+</html>
