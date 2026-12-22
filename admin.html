@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#09081a">
+  <title>Oráculo · Administração</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/base.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin">
+  <svg class="definicoes" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M19 12H5M11 5.5 4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-contas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.2 14.2c2.3.1 3.8 1.6 4.3 4.3"/></g></symbol>
+    <symbol id="i-convite" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="2"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="m7.5 10 3 2.5-3 2.5M12.5 15.5h4"/></g></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></g></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 15 15.8 4.8a2 2 0 0 1 2.9 0l.5.5a2 2 0 0 1 0 2.9L9 18.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-confirmar" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-esquecer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 3"><circle cx="12" cy="12" r="7.5"/></g><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></g></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="m11 11 8-8M16 6l2.5 2.5M14 8l2 2"/></g></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></g></symbol>
+    <symbol id="i-ordem" viewBox="0 0 24 24"><path d="m8 10 4-4 4 4M8 14l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="admin-topo">
+    <a class="admin-marca" href="/"><span class="ponto-da-alma" aria-hidden="true"></span><strong>Oráculo</strong><span>Administração</span></a>
+    <a class="botao-vidro" href="/" aria-label="Voltar ao chat"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar ao chat</span></a>
+  </header>
+
+  <!-- quem não é administrador vê só isto: os dados nem chegam ao navegador -->
+  <main id="sem-acesso" class="sem-acesso" hidden>
+    <h1 id="sem-acesso-titulo"></h1>
+    <p id="sem-acesso-texto" class="dica"></p>
+    <a class="botao-principal" href="/">Ir para o chat</a>
+  </main>
+
+  <div id="admin" class="admin-corpo" hidden>
+    <nav class="admin-menu" aria-label="Seções">
+      <button type="button" data-vista="contas" aria-pressed="true"><svg aria-hidden="true"><use href="#i-contas"/></svg>Contas<span id="menu-contas" class="contagem"></span></button>
+      <button type="button" data-vista="convites" aria-pressed="false"><svg aria-hidden="true"><use href="#i-convite"/></svg>Convites<span id="menu-convites" class="contagem"></span></button>
+      <button type="button" data-vista="pc" aria-pressed="false"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Só no PC</button>
+    </nav>
+
+    <main class="admin-conteudo">
+      <!-- contas -->
+      <section id="vista-contas" class="vista">
+        <header class="vista-topo">
+          <h1>Contas</h1>
+          <p class="dica">Clique numa conta para ver tudo, editar ou apagar.</p>
+        </header>
+        <ul id="resumo" class="resumo"></ul>
+        <div class="barra">
+          <label class="busca">
+            <svg aria-hidden="true"><use href="#i-busca"/></svg>
+            <span class="visualmente-escondido">Buscar</span>
+            <input id="busca" type="search" placeholder="Buscar por e-mail ou nome" autocomplete="off" spellcheck="false">
+          </label>
+          <div id="filtros" class="filtros" role="group" aria-label="Filtrar">
+            <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+            <button type="button" data-filtro="ativas" aria-pressed="false">Ativas</button>
+            <button type="button" data-filtro="administradores" aria-pressed="false">Administradores</button>
+            <button type="button" data-filtro="desativadas" aria-pressed="false">Desativadas</button>
+          </div>
+        </div>
+        <div class="tabela-moldura vidro">
+          <table class="tabela-admin">
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending"><button type="button" data-ordem="usuario">Conta<svg aria-hidden="true"><use href="#i-ordem"/></svg></button></th>
+                <th scope="col">Papéis</th>
+                <th scope="col" class="numero"><button type="button" data-ordem="memorias">Memória<svg aria-hidden="true"><use href="#i-ordem"/></svg></button></th>
+                <th scope="col"><button type="button" data-ordem="criada_em">Criada em<svg aria-hidden="true"><use href="#i-ordem"/></svg></button></th>
+                <th scope="col">Situação</th>
+              </tr>
+            </thead>
+            <tbody id="linhas"></tbody>
+          </table>
+          <p id="nenhuma" class="vazio" hidden>Nenhuma conta com esse filtro.</p>
+        </div>
+      </section>
+
+      <!-- convites -->
+      <section id="vista-convites" class="vista" hidden>
+        <header class="vista-topo">
+          <h1>Convites</h1>
+          <p class="dica">Os 50 mais recentes. O código não aparece: o banco guarda só uma impressão dele.
+            Para criar: <code>usuarios.bat convite</code> no PC.</p>
+        </header>
+        <div class="tabela-moldura vidro">
+          <table class="tabela-admin">
+            <thead><tr><th scope="col">Situação</th><th scope="col">Vence em</th><th scope="col">Usado por</th><th scope="col">Usado em</th></tr></thead>
+            <tbody id="linhas-de-convites"></tbody>
+          </table>
+          <p id="sem-convites" class="vazio" hidden>Nenhum convite criado ainda.</p>
+        </div>
+      </section>
+
+      <!-- só no PC -->
+      <section id="vista-pc" class="vista" hidden>
+        <header class="vista-topo">
+          <h1>Só no PC</h1>
+          <p class="dica">Por segurança, estas ações não existem na web: quem roubasse a sua sessão
+            não conseguiria fazê-las. Rode no PC do Oráculo, na pasta do projeto.</p>
+        </header>
+        <ul id="comandos-do-pc" class="comandos-do-pc"></ul>
+      </section>
+    </main>
+
+    <!-- a ficha de uma conta -->
+    <aside id="ficha" class="ficha" aria-labelledby="ficha-nome" inert>
+      <header class="ficha-topo">
+        <span id="ficha-avatar" class="avatar-grande" aria-hidden="true"></span>
+        <div class="ficha-quem">
+          <h2 id="ficha-nome"></h2>
+          <p id="ficha-email" class="dica"></p>
+          <p id="ficha-selos" class="selos"></p>
+        </div>
+        <button id="fechar-ficha" type="button" class="botao-vidro redondo" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+      </header>
+
+      <div class="ficha-rolagem">
+        <p id="ficha-desativada" class="faixa" hidden>Conta desativada: só leitura. Ninguém entra com ela.</p>
+
+        <section class="bloco">
+          <h3>Dados</h3>
+          <form id="form-nome" class="linha-de-campo">
+            <label for="campo-nome">Nome de exibição</label>
+            <input id="campo-nome" class="campo" maxlength="40" required>
+            <button type="submit" class="botao-vidro pequeno">Salvar</button>
+          </form>
+          <form id="form-email" class="linha-de-campo">
+            <label for="campo-email">E-mail</label>
+            <input id="campo-email" class="campo" type="email" maxlength="254" autocapitalize="none" spellcheck="false" required>
+            <button type="submit" class="botao-vidro pequeno">Salvar</button>
+            <p class="dica">A memória e os papéis vão junto. A pessoa precisa entrar de novo com o e-mail novo.</p>
+          </form>
+          <div class="linha-de-campo">
+            <span class="rotulo">Senha</span>
+            <button id="gerar-senha" type="button" class="botao-vidro pequeno"><svg aria-hidden="true"><use href="#i-chave"/></svg><span>Gerar senha nova</span></button>
+            <p id="senha-dica" class="dica">Gera uma senha aleatória e mostra uma vez. A atual deixa de valer.</p>
+          </div>
+          <div id="senha-gerada" class="senha-gerada" hidden>
+            <code id="senha-nova"></code>
+            <button id="copiar-senha" type="button" class="botao-vidro pequeno"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+            <p class="dica">Anote ou copie agora: ela não aparece de novo.</p>
+          </div>
+          <dl id="ficha-detalhes" class="detalhes-da-conta"></dl>
+        </section>
+
+        <section class="bloco">
+          <h3>Papéis</h3>
+          <ul id="ficha-papeis" class="papeis"></ul>
+        </section>
+
+        <section class="bloco">
+          <div class="bloco-topo">
+            <h3>Memória</h3>
+            <div class="abas-pequenas" role="group" aria-label="Quais lembranças">
+              <button type="button" data-memoria="ativas" aria-pressed="true">Ativas <span id="conta-ativas" class="contagem"></span></button>
+              <button type="button" data-memoria="esquecidas" aria-pressed="false">Esquecidas <span id="conta-esquecidas" class="contagem"></span></button>
+            </div>
+          </div>
+          <ul id="ficha-memoria" class="lembrancas"></ul>
+          <form id="form-lembranca" class="nova-lembranca">
+            <select id="lembranca-tipo" aria-label="Tipo"><option value="fato">Fato</option><option value="jeito">Jeito</option></select>
+            <input id="lembranca-texto" maxlength="150" placeholder="Nova lembrança para esta pessoa" aria-label="Nova lembrança" required>
+            <button type="submit" class="botao-luz" aria-label="Guardar"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>
+          </form>
+        </section>
+
+        <section class="bloco perigo" aria-labelledby="titulo-do-perigo">
+          <h3 id="titulo-do-perigo">Apagar conta</h3>
+          <p id="perigo-texto" class="dica"></p>
+          <form id="form-apagar" class="form-apagar">
+            <label for="confirmar-apagar">Digite o e-mail da conta para confirmar</label>
+            <input id="confirmar-apagar" class="campo" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <button id="botao-apagar" type="submit" class="botao-perigo" disabled><svg aria-hidden="true"><use href="#i-lixeira"/></svg>Apagar para sempre</button>
+          </form>
+        </section>
+      </div>
+      <p id="ficha-erro" class="erro ficha-erro" role="alert"></p>
+    </aside>
+    <div id="fundo-da-ficha" class="fundo-da-ficha" hidden></div>
+  </div>
+
+  <p id="recado" class="recado vidro" role="status" hidden></p>
+</body>
+</html>

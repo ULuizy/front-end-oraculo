@@ -36,8 +36,10 @@
 .trilho-botao:hover::after, .trilho-botao:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
 .trilho-botao[aria-pressed="true"]::after { display: none; }
 
-/* ---------- conta ---------- */
+/* ---------- administração e conta, embaixo ---------- */
+.trilho-admin { margin-top: auto; text-decoration: none; }
 .trilho-conta { position: relative; margin-top: auto; }
+.trilho-admin:not([hidden]) + .trilho-conta { margin-top: 0; }
 .avatar { /* a inicial do nome; o brilho respira com a alma */
   width: 40px; height: 40px; border: 0; border-radius: 50%;
   display: grid; place-items: center;

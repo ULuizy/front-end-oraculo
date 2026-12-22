@@ -42,13 +42,14 @@ function mostrarEntrada(mensagem = "") {
   $("#nome").focus();
 }
 
-function mostrarChat({ nome, saudacao }) {
+function mostrarChat({ nome, saudacao, administrador }) {
   entrada.hidden = true;
   chat.hidden = false;
   conversa.replaceChildren();
   inicio.hidden = false;
   $("#saudacao").textContent = saudacao;
   mostrarConta(nome);
+  $("#abrir-admin").hidden = !administrador;
   colocarAlma($("#alma-do-trilho"));
   Alma.definirPrincipal(colocarAlma($("#alma-do-inicio")));
   Alma.estado("repouso");
