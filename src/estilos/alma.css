@@ -1,0 +1,42 @@
+/* A alma: o céu atrás de tudo e o núcleo (a íris). O movimento vem de src/alma/. */
+
+/* ---------- o céu ---------- */
+.ceu { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -3; pointer-events: none; }
+.ceu.efeitos { z-index: -1; }
+.vinheta {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(130% 100% at 50% 40%, transparent 55%, rgb(3 2 10 / .75));
+}
+.c-alma { stop-color: var(--cor-da-alma); transition: stop-color 1.2s ease; }
+.c-violeta { stop-color: var(--violeta); }
+.c-indigo { stop-color: var(--indigo); }
+.c-claro { stop-color: var(--claro); }
+
+/* ---------- o núcleo ---------- */
+.lugar-da-alma { display: grid; place-items: center; }
+.nucleo { width: 100%; height: 100%; overflow: visible; }
+.n-anel-fora, .n-anel-dentro { fill: none; stroke: var(--cor-da-alma); transition: stroke 1.2s ease; }
+.n-anel-fora { stroke-width: .55; stroke-dasharray: 3 6 18 5 1 7; opacity: .55; }
+.n-anel-dentro { stroke-width: .4; stroke-dasharray: 1 3.2; opacity: .5; }
+.n-fios path { fill: none; stroke: var(--cor-da-alma); stroke-width: 1.1; stroke-linecap: round; opacity: .7; transition: stroke 1.2s ease; }
+.n-brilho { fill: var(--cor-da-alma); opacity: calc(.22 * var(--alma-intensidade)); transition: fill 1.2s ease; }
+/* cometas: um traço curto, com ponta redonda, correndo pela órbita */
+.n-cometas ellipse { fill: none; stroke: var(--ciano); stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 7 93; opacity: .85; }
+.n-cometas ellipse:nth-child(2) { stroke: var(--violeta); }
+.n-cometas ellipse:nth-child(3) { stroke: var(--dourado); stroke-width: .8; }
+.n-fibras path { fill: none; stroke: var(--claro); stroke-width: .32; opacity: .26; }
+.n-colarinho { fill: none; stroke: var(--claro); stroke-width: 1.6; stroke-dasharray: .5 .9; opacity: .28; }
+.n-borda { fill: none; stroke: var(--claro); stroke-width: .5; opacity: .35; }
+.n-pupila { fill: #05040e; }
+.n-reflexo { fill: #fff; opacity: .85; }
+.grande .nucleo, .brilhante .nucleo {
+  /* o brilho em volta: um degradê parado, que não custa nada por quadro */
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--cor-da-alma) calc(38% * var(--alma-intensidade)), transparent), transparent);
+}
+
+/* a íris viaja entre a entrada, a tela inicial e a primeira resposta (veja transicao.js).
+   Só ela é fotografada: o resto da página continua vivo e aceitando cliques. */
+:root { view-transition-name: none; }
+::view-transition { pointer-events: none; }
+.lugar-da-alma.principal { view-transition-name: alma; }
+::view-transition-group(alma) { animation-duration: .75s; animation-timing-function: cubic-bezier(.45, 0, .15, 1); }

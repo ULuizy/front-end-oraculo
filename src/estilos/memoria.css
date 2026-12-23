@@ -1,0 +1,54 @@
+/* Lembranças (fatos e jeitos) e peças usadas no painel e na administração. */
+
+.contagem {
+  display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.25rem; padding: 0 .4rem;
+  border-radius: 999px; background: rgb(111 227 255 / .1); color: var(--ciano);
+  font-size: .7rem; font-weight: 600; letter-spacing: 0;
+}
+
+.lembrancas { position: relative; list-style: none; padding: 0; display: grid; gap: .5rem; }
+.lembrancas:empty { display: none; }
+.lembranca {
+  display: flex; align-items: center; gap: .6rem;
+  min-height: 46px; padding: .3rem .35rem .3rem .95rem; border-radius: 23px;
+  background: linear-gradient(90deg, rgb(111 227 255 / .06), rgb(150 130 255 / .035));
+  border: 1px solid var(--borda);
+  transition: border-color .3s, box-shadow .3s;
+  animation: surgir .5s ease-out both;
+}
+.lembranca:hover, .lembranca:focus-within { border-color: var(--borda-luz); box-shadow: 0 0 20px rgb(111 227 255 / .08); }
+.semente {
+  flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--dourado); box-shadow: 0 0 10px var(--dourado);
+}
+.jeito .semente { background: var(--violeta); box-shadow: 0 0 10px var(--violeta); }
+.lembranca-corpo { flex: 1; min-width: 0; display: grid; padding: .25rem 0; font-size: .925rem; overflow-wrap: anywhere; }
+.lembranca-corpo input { width: 100%; padding: .1rem 0; background: none; border: 0; outline: 0; }
+.lembranca-corpo small { color: var(--texto-3); font-size: .72rem; }
+
+/* esquecer: some como fumaça (no banco, nada é apagado) */
+.dissolver-leave-active { animation: dissolver .45s ease-in forwards; }
+.dissolver-move { transition: transform .4s var(--mola); }
+@keyframes dissolver { to { opacity: 0; transform: translateY(-8px) scale(.94); } }
+
+.botao-icone {
+  flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; color: var(--texto-3);
+  transition: color .2s, background-color .2s;
+}
+.botao-icone:hover { color: var(--texto); background: rgb(255 255 255 / .06); }
+.botao-icone svg { width: 16px; height: 16px; }
+.botao-icone.guardar { color: var(--ciano); }
+.botao-icone.esquecer:hover { color: var(--vermelho); }
+
+.nova-lembranca {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .4rem;
+  padding: .3rem; border-radius: 999px;
+  background: rgb(8 7 22 / .55); border: 1px dashed rgb(176 166 255 / .28);
+  transition: border-color .3s, box-shadow .3s;
+}
+.nova-lembranca:focus-within { border-style: solid; border-color: var(--borda-luz); box-shadow: 0 0 24px rgb(111 227 255 / .1); }
+.nova-lembranca select { height: 36px; padding: 0 .8rem; border: 0; border-radius: 999px; background: rgb(255 255 255 / .05); color: var(--texto-2); font-size: .85rem; }
+.nova-lembranca input { min-width: 0; padding: .4rem .2rem; border: 0; background: none; outline: 0; }
+.nova-lembranca .botao-luz { width: 36px; height: 36px; }
+.nova-lembranca .botao-luz svg { width: 18px; height: 18px; }

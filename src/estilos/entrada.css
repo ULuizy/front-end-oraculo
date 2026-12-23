@@ -1,0 +1,33 @@
+/* Entrada (login e cadastro) e a janela de trocar senha. */
+
+.entrada { height: 100%; overflow-y: auto; display: grid; place-items: center; padding: 2rem 1.25rem; }
+.entrada-conteudo { width: min(380px, 100%); display: flex; flex-direction: column; align-items: center; }
+.entrada .lugar-da-alma.grande { width: 150px; height: 150px; }
+.marca-grande {
+  margin-top: 1.25rem;
+  font: 300 2.1rem/1 var(--fonte-titulo);
+  letter-spacing: .42em; text-indent: .42em; text-transform: uppercase;
+  background: linear-gradient(180deg, #fff, #c9c2ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lema { margin-top: .6rem; color: var(--texto-3); font-size: .95rem; letter-spacing: .04em; }
+.cartao { width: 100%; margin-top: 2rem; padding: 1.5rem; border-radius: 20px; }
+
+.marca-grande, .lema, .cartao { animation: surgir .9s cubic-bezier(.2, .7, .2, 1) both; }
+.lema { animation-delay: .12s; }
+.cartao { animation-delay: .22s; }
+
+.formulario { display: flex; flex-direction: column; }
+.formulario label { margin: 1rem 0 .4rem; color: var(--texto-2); font-size: .875rem; font-weight: 500; }
+.formulario > label:first-child, .formulario > h2 + label { margin-top: 0; }
+.formulario .botao-principal { margin-top: 1.5rem; }
+.formulario .dica { margin-top: .75rem; }
+.formulario .erro { min-height: 1.4rem; margin-top: .9rem; text-align: center; }
+.formulario .link { align-self: center; margin-top: .25rem; }
+
+dialog.vidro {
+  width: min(24rem, calc(100% - 2rem)); margin: auto; padding: 1.5rem;
+  border-radius: 20px; color: var(--texto); background: var(--vidro-forte);
+}
+dialog::backdrop { background: rgb(4 3 12 / .7); }
+dialog h2 { margin-bottom: 1rem; font: 500 1.35rem/1.2 var(--fonte-titulo); text-align: center; }
