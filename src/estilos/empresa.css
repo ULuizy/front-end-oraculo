@@ -20,6 +20,18 @@
   .alcance dt { margin-top: .5rem; color: var(--texto-3); font-size: .78rem; }
   .alcance dd { margin: 0; display: grid; gap: .3rem; overflow-wrap: anywhere; }
 
+  .conexao { display: grid; gap: .9rem; padding: 1.2rem; border-radius: var(--raio); box-shadow: none; }
+  .conexao > label, .campos-do-banco label { display: grid; gap: .3rem; min-width: 0; color: var(--texto-2); font-size: .8rem; }
+  .conexao .campo { width: 100%; height: 40px; min-height: 40px; padding: 0 .7rem; font-size: .9rem; }
+  .conexao .arquivo { padding-top: .5rem; }
+  .conexao .filtro .escolha { display: flex; color: var(--texto); font-size: .9rem; }
+  .campos-do-banco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
+  .campos-do-banco .largo { grid-column: 1 / -1; }
+  .ajuda-do-banco { display: grid; gap: .6rem; font-size: .9rem; }
+  .ajuda-do-banco summary { cursor: pointer; color: var(--texto-2); }
+  .ajuda-do-banco > :not(summary) { margin-top: .6rem; }
+  .ajuda-do-banco pre { overflow-x: auto; padding: .8rem; border-radius: var(--raio-pequeno); background: rgb(8 7 22 / .6); font: .8rem/1.5 var(--fonte-mono); }
+
   @media (max-width: 760px) {
     .tabela-de-pessoas :is(th, td):nth-child(4) { display: none; } /* a situação está na ficha */
     .tabela-de-pessoas :is(th, td):nth-child(3) { display: table-cell; }

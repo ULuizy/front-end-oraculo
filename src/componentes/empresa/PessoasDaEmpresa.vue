@@ -7,6 +7,7 @@ import { avisar } from "../../estado/recado.js";
 import { inicial, quando } from "../../formatos.js";
 import Icone from "../Icone.vue";
 
+defineEmits(["conectar"]);
 const novo = ref("");
 const codigo = ref(null); // { valor, tipo, explicacao }: a senha ou o convite só existe aqui, até sair da aba
 const semAcesso = computed(() => empresa.dados.pessoas.filter((p) => p.ativa && acessoDe(p).classe === "apagado").length);
@@ -44,7 +45,7 @@ async function copiarCodigo() {
       <h1>Pessoas</h1>
       <p class="dica">Clique numa pessoa para definir o que ela vê. Funcionário novo não vê nenhum dado até você liberar.</p>
     </header>
-    <p v-if="!empresa.dados.conectada" class="faixa">A sua empresa ainda não tem um banco de dados conectado: por enquanto, ninguém consulta dados. Quem conecta é o administrador do Oráculo.</p>
+    <p v-if="!empresa.dados.conectada" class="faixa">A sua empresa ainda não conectou um banco de dados: todos já conversam com a IA, mas ninguém consulta dados. <button type="button" class="botao-vidro pequeno" @click="$emit('conectar')">Conectar o banco</button></p>
     <form class="novo-funcionario" @submit.prevent="criarFuncionario">
       <label for="novo-funcionario">E-mail do funcionário</label>
       <input id="novo-funcionario" v-model="novo" class="campo" type="email" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" required>
