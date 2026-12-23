@@ -2,7 +2,7 @@
 // O chat: trilho à esquerda, topo, painel Núcleo e a conversa.
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from "vue";
 import { falas, perguntar } from "../estado/conversa.js";
-import { adiantarPainel, painel } from "../estado/painel.js";
+import { painel } from "../estado/painel.js";
 import CaixaDePergunta from "./CaixaDePergunta.vue";
 import FalaDoOraculo from "./FalaDoOraculo.vue";
 import Icone from "./Icone.vue";
@@ -43,10 +43,7 @@ watch(() => painel.aberto, (aberto) => {
   trilhoAberto.value = false; // no celular, a gaveta dá lugar ao painel
   if (!aberto) caixa.value?.focar();
 });
-onMounted(() => {
-  irAoFim();
-  adiantarPainel();
-});
+onMounted(irAoFim);
 </script>
 
 <template>

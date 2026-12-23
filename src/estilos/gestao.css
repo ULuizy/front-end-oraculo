@@ -1,4 +1,4 @@
-/* Tela de administração. Usa as cores, o vidro e os botões do base.css.
+/* A página Empresa. Usa as cores, o vidro e os botões do base.css.
    Mais densa e calma que o chat: é lugar de trabalho.
    Tudo fica dentro de .admin para não mudar o chat. */
 
@@ -49,12 +49,6 @@
   .vista { max-width: 1120px; margin: 0 auto; display: grid; gap: 1.25rem; animation: surgir .35s ease-out both; }
   .vista-topo h1 { font: 600 1.45rem var(--fonte-titulo); margin-bottom: .2rem; }
 
-  /* ---------- resumo ---------- */
-  .resumo { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; }
-  .resumo li { display: grid; gap: .1rem; padding: 1rem 1.1rem; border-radius: var(--raio); box-shadow: none; }
-  .resumo strong { font: 600 1.7rem/1.1 var(--fonte-titulo); background: linear-gradient(135deg, var(--claro), var(--ciano)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .resumo span { color: var(--texto-3); font-size: .8rem; }
-
   /* ---------- busca e filtros ---------- */
   .barra { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
   .busca { position: relative; flex: 1 1 260px; }
@@ -65,13 +59,13 @@
   }
   .busca input:focus { outline: none; border-color: var(--borda-luz); box-shadow: 0 0 0 3px rgb(111 227 255 / .12); }
   .filtros { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .filtros button, .abas-pequenas button {
+  .filtros button {
     height: 32px; padding: 0 .8rem; border-radius: 999px;
     background: transparent; border: 1px solid var(--borda); color: var(--texto-2); font-size: .8rem;
     transition: color .2s, border-color .2s, background-color .2s;
   }
-  .filtros button:hover, .abas-pequenas button:hover { color: var(--texto); border-color: var(--borda-forte); }
-  .filtros button[aria-pressed="true"], .abas-pequenas button[aria-pressed="true"] {
+  .filtros button:hover { color: var(--texto); border-color: var(--borda-forte); }
+  .filtros button[aria-pressed="true"] {
     color: var(--ciano); border-color: var(--borda-luz); background: rgb(111 227 255 / .07);
   }
 
@@ -120,11 +114,6 @@
   .selo.viva::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ciano); box-shadow: 0 0 8px var(--ciano); }
   .selo.apagado { color: var(--texto-3); border-style: dashed; }
 
-  /* ---------- só no PC ---------- */
-  .comandos-do-pc { list-style: none; padding: 0; display: grid; gap: .6rem; }
-  .comandos-do-pc li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; padding: .8rem 1rem; border-radius: var(--raio); box-shadow: none; }
-  .comandos-do-pc code { padding: .3rem .6rem; border-radius: 8px; background: rgb(8 7 22 / .6); }
-
   /* ---------- ficha (gaveta à direita) ---------- */
   .ficha {
     position: fixed; top: var(--altura-do-topo); right: 0; bottom: 0; z-index: 5;
@@ -134,8 +123,6 @@
     border-left: 1px solid var(--borda-forte);
     box-shadow: -24px 0 60px rgb(0 0 0 / .4);
   }
-  .ficha-enter-active, .ficha-leave-active { transition: transform .45s var(--mola); }
-  .ficha-enter-from, .ficha-leave-to { transform: translateX(104%); }
   .fundo-da-ficha { position: fixed; inset: var(--altura-do-topo) 0 0 0; z-index: 4; background: rgb(4 3 12 / .35); }
 
   .ficha-topo { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 1rem; padding: 1.4rem 1.4rem 1rem; border-bottom: 1px solid var(--borda); }
@@ -149,9 +136,6 @@
   .faixa { padding: .6rem .85rem; border-radius: var(--raio-pequeno); border: 1px dashed var(--borda-forte); color: var(--texto-2); font-size: .85rem; }
   .bloco { display: grid; gap: .8rem; }
   .bloco h3 { color: var(--texto-3); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-  .bloco-topo { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
-  .abas-pequenas { display: flex; gap: .3rem; }
-  .abas-pequenas .contagem { margin-left: .2rem; }
 
   .linha-de-campo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .3rem .6rem; }
   .linha-de-campo label, .linha-de-campo .rotulo { grid-column: 1 / -1; color: var(--texto-2); font-size: .8rem; }
@@ -171,13 +155,8 @@
   .senha-gerada code { color: var(--dourado); font-size: 1rem; user-select: all; overflow-wrap: anywhere; }
   .senha-gerada .dica { grid-column: 1 / -1; font-size: .78rem; }
 
-  .detalhes-da-conta { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; font-size: .85rem; }
-  .detalhes-da-conta dt { color: var(--texto-3); }
-  .detalhes-da-conta dd { margin: 0; overflow-wrap: anywhere; }
-
   .papeis { list-style: none; padding: 0; display: grid; gap: .45rem; font-size: .85rem; }
   .papeis li { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
-  .papeis li.revogado { opacity: .7; }
 
   /* apagar: vermelho, separado do resto, e o botão só acende com o e-mail certo */
   .perigo { padding: 1rem; border-radius: var(--raio); border: 1px solid rgb(255 143 158 / .3); background: rgb(255 143 158 / .04); }
@@ -206,7 +185,5 @@
     .admin-menu button[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--ciano); }
     .admin-marca span:last-child, .admin-topo .botao-vidro span { display: none; }
     .tabela-de-contas :is(th, td):is(:nth-child(2), :nth-child(4)) { display: none; } /* papéis e data cabem na ficha */
-    .comandos-do-pc li { grid-template-columns: 1fr auto; }
-    .comandos-do-pc li span { grid-column: 1 / -1; }
   }
 }

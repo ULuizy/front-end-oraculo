@@ -3,8 +3,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, useTemplateRef, watch } from "vue";
 import { apagarPessoa, ehGestor, empresa, fecharPessoa, gerarSenha, mudar, mudarEmail, paraEditar, paraEnviar, pessoaAberta as pessoa } from "../../estado/empresa.js";
 import { inicial, quando } from "../../formatos.js";
-import ApagarConta from "../admin/ApagarConta.vue";
-import SenhaDaConta from "../admin/SenhaDaConta.vue";
+import ApagarConta from "./ApagarConta.vue";
+import SenhaDaConta from "./SenhaDaConta.vue";
 import BotaoComConfirmacao from "../BotaoComConfirmacao.vue";
 import Icone from "../Icone.vue";
 import FiltrosDaPessoa from "./FiltrosDaPessoa.vue";
@@ -12,8 +12,7 @@ import FiltrosDaPessoa from "./FiltrosDaPessoa.vue";
 const fechar = useTemplateRef("fechar");
 const campos = reactive({ nome: "", email: "", tudo: false, filtros: [] });
 const propria = computed(() => pessoa.value.usuario === empresa.dados.eu);
-const doOraculo = computed(() => pessoa.value.papeis.includes("administrador") && !propria.value);
-const parada = computed(() => !pessoa.value.ativa || doOraculo.value);
+const parada = computed(() => !pessoa.value.ativa);
 
 watch(pessoa, (atual) => atual && Object.assign(campos, {
   nome: atual.nome ?? "", email: atual.usuario, tudo: atual.ve_tudo, filtros: paraEditar(atual.filtros),
@@ -48,8 +47,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", aoTeclar));
         <button ref="fechar" type="button" class="botao-vidro redondo" aria-label="Fechar" @click="fecharPessoa"><Icone nome="fechar" /></button>
       </header>
       <div :key="pessoa.usuario" class="ficha-rolagem">
-        <p v-if="doOraculo" class="faixa">Esta é a conta do administrador do Oráculo: a empresa não a altera.</p>
-        <p v-else-if="!pessoa.ativa" class="faixa">Conta desativada: ninguém entra com ela.</p>
+        <p v-if="!pessoa.ativa" class="faixa">Conta desativada: ninguém entra com ela.</p>
 
         <form class="bloco" @submit.prevent="salvarAcesso">
           <h3>O que esta pessoa vê</h3>
@@ -74,7 +72,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", aoTeclar));
           <SenhaDaConta v-if="!propria" :gerar="gerarSenha" :impedida="parada || ehGestor(pessoa)" :explicacao="ehGestor(pessoa) ? 'Esta conta também é Empresa. Tire esse papel antes de gerar a senha.' : 'Serve só para a pessoa entrar e criar a dela. Ela é avisada de que foi você quem gerou.'" />
         </section>
 
-        <section v-if="!propria && !doOraculo" class="bloco">
+        <section v-if="!propria" class="bloco">
           <h3>Papel e situação</h3>
           <div class="acoes-da-pessoa">
             <BotaoComConfirmacao v-if="pessoa.ativa" icone="admin" @confirmado="trocarPapel">{{ ehGestor(pessoa) ? "Tirar o papel Empresa" : "Dar o papel Empresa" }}</BotaoComConfirmacao>
@@ -82,7 +80,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", aoTeclar));
           </div>
           <p class="dica">O papel Empresa dá os mesmos poderes que você tem aqui: cuidar das contas e do que cada um vê. Desativar tira a pessoa na hora e não apaga nada.</p>
         </section>
-        <ApagarConta v-if="!propria && !doOraculo" :usuario="pessoa.usuario" :impedimento="ehGestor(pessoa) ? 'Esta conta também é Empresa. Tire esse papel antes de apagar.' : ''" @apagar="apagarPessoa" />
+        <ApagarConta v-if="!propria" :usuario="pessoa.usuario" :impedimento="ehGestor(pessoa) ? 'Esta conta também é Empresa. Tire esse papel antes de apagar.' : ''" @apagar="apagarPessoa" />
       </div>
       <p v-if="empresa.erro" class="erro ficha-erro" role="alert">{{ empresa.erro }}</p>
     </aside>

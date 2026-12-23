@@ -4,6 +4,7 @@
 import { computed, reactive } from "vue";
 import { pedir } from "../api.js";
 import { avisar } from "./recado.js";
+import { sessaoAcabou } from "./sessao.js";
 
 export const empresa = reactive({
   dados: null, // a resposta de /api/empresa
@@ -14,7 +15,7 @@ export const empresa = reactive({
 });
 
 export const pessoaAberta = computed(() => empresa.dados?.pessoas.find(({ usuario }) => usuario === empresa.aberta));
-export const ehGestor = ({ papeis }) => papeis.includes("empresa") || papeis.includes("administrador");
+export const ehGestor = ({ papeis }) => papeis.includes("empresa");
 
 export const TODAS = "*"; // no lugar da tabela: toda tabela que tiver a coluna
 export const lugarNovo = (tabela = TODAS) => ({ tabela, coluna: "" });
@@ -34,7 +35,7 @@ export async function tentar(acao) {
   try {
     return await acao();
   } catch (erro) {
-    if ([401, 403].includes(erro.status)) empresa.recusa = erro;
+    if (sessaoAcabou(erro) || erro.status === 403) empresa.recusa = erro;
     empresa.erro = erro.message;
     return null;
   }
@@ -45,6 +46,7 @@ export async function carregar() {
   try {
     empresa.dados = await pedir("/empresa", {});
   } catch (erro) {
+    sessaoAcabou(erro); // "Ir para o chat" mostra a entrada
     empresa.recusa = erro;
   }
 }

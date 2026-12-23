@@ -1,7 +1,7 @@
 <script setup>
-// O que a Administração e a Empresa têm em comum: topo, recusa e o menu das seções.
+// A moldura da página Empresa: topo, recusa e o menu das seções.
 import Icone from "./Icone.vue";
-import "../estilos/admin.css";
+import "../estilos/gestao.css";
 
 defineProps({
   titulo: { type: String, required: true },

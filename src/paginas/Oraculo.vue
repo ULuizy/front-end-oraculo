@@ -7,7 +7,7 @@ import SenhaProvisoria from "../componentes/SenhaProvisoria.vue";
 import { conferirSessao, sessao } from "../estado/sessao.js";
 import "../estilos/alma.css";
 
-conferirSessao();
+if (!sessao.conferida) conferirSessao(); // ao voltar de outra página, já se sabe
 </script>
 
 <template>

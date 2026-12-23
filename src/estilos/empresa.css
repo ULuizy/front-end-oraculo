@@ -27,12 +27,22 @@
   .conexao .filtro .escolha { display: flex; color: var(--texto); font-size: .9rem; }
   .campos-do-banco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
   .campos-do-banco .largo { grid-column: 1 / -1; }
+  .jeitos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
+  .jeitos button { display: grid; align-content: start; gap: .25rem; padding: .9rem; border: 1px solid var(--borda); border-radius: var(--raio); background: transparent; color: var(--texto-2); font-size: .82rem; text-align: left; }
+  .jeitos button:hover { border-color: var(--borda-forte); }
+  .jeitos button[aria-pressed="true"] { border-color: var(--borda-luz); background: rgb(111 227 255 / .07); }
+  .jeitos strong { color: var(--texto); font-size: .95rem; }
+  .passos { display: grid; gap: 1.2rem; margin: 0; padding-left: 1.2rem; font-size: .9rem; }
+  .passos li > * + * { margin-top: .6rem; }
+  .passos label { display: grid; gap: .3rem; color: var(--texto-2); font-size: .8rem; }
+  .passos a { width: fit-content; }
   .ajuda-do-banco { display: grid; gap: .6rem; font-size: .9rem; }
   .ajuda-do-banco summary { cursor: pointer; color: var(--texto-2); }
   .ajuda-do-banco > :not(summary) { margin-top: .6rem; }
   .ajuda-do-banco pre { overflow-x: auto; padding: .8rem; border-radius: var(--raio-pequeno); background: rgb(8 7 22 / .6); font: .8rem/1.5 var(--fonte-mono); }
 
   @media (max-width: 760px) {
+    .jeitos { grid-template-columns: minmax(0, 1fr); }
     .tabela-de-pessoas :is(th, td):nth-child(4) { display: none; } /* a situação está na ficha */
     .tabela-de-pessoas :is(th, td):nth-child(3) { display: table-cell; }
   }

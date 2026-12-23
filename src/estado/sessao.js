@@ -6,7 +6,7 @@ import { mudarDeCena } from "../transicao.js";
 
 export const sessao = reactive({
   conferida: false, // o servidor já disse se há alguém?
-  conta: null, // { usuario (e-mail), nome, saudacao, administrador, gestor, senha_provisoria }
+  conta: null, // { usuario (e-mail), nome, saudacao, gestor, senha_provisoria }
   aviso: "", // aparece na tela de entrada
 });
 const aoSair = []; // quem guarda algo da pessoa limpa aqui

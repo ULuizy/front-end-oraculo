@@ -53,9 +53,8 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", aoClicarFora))
       </button>
     </div>
     <div class="trilho-conta">
-      <!-- só aparecem para quem pode; o servidor confere de novo -->
+      <!-- só aparece para quem pode; o servidor confere de novo -->
       <RouterLink v-if="conta.gestor" to="/empresa" class="trilho-botao" aria-label="Empresa" data-rotulo="Empresa"><Icone nome="contas" /><span>Empresa</span></RouterLink>
-      <RouterLink v-if="conta.administrador" to="/admin" class="trilho-botao" aria-label="Administração" data-rotulo="Administração"><Icone nome="admin" /><span>Administração</span></RouterLink>
       <button ref="avatar" type="button" class="avatar" aria-haspopup="menu" :aria-expanded="menuAberto" aria-label="Sua conta" :title="conta.nome" @click="menuAberto = !menuAberto">{{ inicial(conta.nome) }}</button>
       <div v-if="menuAberto" ref="menu" class="menu-da-conta vidro" role="menu">
         <p class="menu-da-conta-nome"><span>{{ conta.nome }}</span><small>sua conta</small></p>

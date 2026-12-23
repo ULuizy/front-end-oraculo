@@ -23,8 +23,9 @@ src/rotas.js          "/" (chat), "/admin" (administração) e "/empresa" (conta
 src/api.js            conversa com o servidor
 src/texto.js          markdown simples, sem interpretar HTML
 src/paginas/          Oraculo.vue, Administracao.vue e Empresa.vue
-src/componentes/      as peças da tela; as da administração ficam em admin/ e as da conta Empresa em empresa/
-src/estado/           os dados que as peças dividem: sessão, conversa, painel, administração, empresa, recado
+src/componentes/      as peças do chat; as da conta Empresa ficam em empresa/
+src/admin/            a administração inteira (formato do admin do Django; o visual é o estilos/django.css)
+src/estado/           os dados que as peças dividem: sessão, conversa, painel, empresa, recado
 src/alma/             a íris e o céu: ajustes, olhar, núcleo, névoa, estrelas e efeitos
 src/estilos/          CSS; comece pelo base.css (cores, medidas, vidro, botões)
 src/luz.js            a luz que segue o mouse nas bordas

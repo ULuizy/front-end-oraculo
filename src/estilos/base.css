@@ -134,14 +134,13 @@ select option { background: #15132f; }
 .dica { color: var(--texto-3); font-size: .875rem; }
 
 /* ---------- campos ---------- */
-.campo, .editor {
+.campo {
   min-height: 44px; padding: .6rem .8rem;
   background: rgb(8 7 22 / .55);
   border: 1px solid var(--borda-forte); border-radius: var(--raio-pequeno);
   transition: border-color .2s, box-shadow .2s;
 }
-.campo:focus, .editor:focus { outline: none; border-color: var(--borda-luz); box-shadow: 0 0 0 3px rgb(111 227 255 / .12); }
-.editor { width: 100%; resize: vertical; font: .9rem/1.65 var(--fonte-mono); }
+.campo:focus { outline: none; border-color: var(--borda-luz); box-shadow: 0 0 0 3px rgb(111 227 255 / .12); }
 
 /* ---------- recado rápido (ex.: modo quieto) ---------- */
 .recado {

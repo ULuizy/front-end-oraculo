@@ -16,11 +16,19 @@ async function verAlcance() {
 }
 watch(filtros, () => (alcance.value = null), { deep: true }); // era o alcance de antes da mudança
 
-if (!empresa.estrutura) consultar("/estrutura").then((estrutura) => (empresa.estrutura = estrutura));
+/** As tabelas do banco da empresa: lidas só se há filtro para mostrar, ou ao criar o primeiro. */
+async function lerEstrutura() {
+  empresa.estrutura ??= await consultar("/estrutura");
+}
+async function criarFiltro() {
+  await lerEstrutura();
+  if (empresa.estrutura) filtros.value.push(filtroNovo());
+}
+watch(() => filtros.value.length, (quantos) => quantos && lerEstrutura(), { immediate: true });
 </script>
 
 <template>
-  <p v-if="!empresa.estrutura" class="dica">Lendo as tabelas da empresa…</p>
+  <p v-if="filtros.length && !empresa.estrutura" class="dica">Lendo as tabelas da empresa…</p>
   <template v-else>
     <p v-if="!filtros.length" class="dica">Sem filtro, a pessoa não vê nada. Crie um: por exemplo, <strong>vendedor</strong>, na coluna que guarda o vendedor, com o número dela.</p>
     <fieldset v-for="(filtro, i) in filtros" :key="i" class="filtro" :disabled="impedida">
@@ -49,7 +57,7 @@ if (!empresa.estrutura) consultar("/estrutura").then((estrutura) => (empresa.est
       </div>
     </fieldset>
     <div class="acoes-da-pessoa">
-      <button type="button" class="botao-vidro pequeno novo-filtro" :disabled="impedida" @click="filtros.push(filtroNovo())">Novo filtro</button>
+      <button type="button" class="botao-vidro pequeno novo-filtro" :disabled="impedida" @click="criarFiltro">Novo filtro</button>
       <button v-if="filtros.length" type="button" class="botao-vidro pequeno" @click="verAlcance">Ver o alcance</button>
     </div>
     <dl v-if="alcance" class="alcance">

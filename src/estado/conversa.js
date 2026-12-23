@@ -4,7 +4,7 @@ import { computed, reactive, ref } from "vue";
 import { despertar, estadoDaAlma, mudarEstado, pulsar } from "../alma/alma.js";
 import { chamar, eventos } from "../api.js";
 import { mudarDeCena } from "../transicao.js";
-import { recarregarPainel } from "./painel.js";
+import { painel } from "./painel.js";
 import { avisar } from "./recado.js";
 import { quandoSair, sessaoAcabou } from "./sessao.js";
 
@@ -91,7 +91,7 @@ const AO_RECEBER = {
   },
   memoria(fala, texto) { // pode chegar depois do "fim"
     fala.memoria.push(texto);
-    recarregarPainel();
+    painel.desatualizado = true;
   },
   erro(fala, texto) {
     fala.notas.push({ tipo: "erro", texto });

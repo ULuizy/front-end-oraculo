@@ -37,6 +37,11 @@ export async function carregarBanco() {
   if (dados) receber(dados);
 }
 
+/** O formulário em branco, para o tipo escolhido. */
+export function comecar(tipo) {
+  Object.assign(banco, { campos: { ...EM_BRANCO, tipo, porta: tipoDe(tipo).porta }, schemas: null, escolhidos: [] });
+}
+
 /** Abre o formulário com o que já se sabe da conexão de hoje, menos a senha. */
 export function editar() {
   const { tipo, host, porta, banco: nome, usuario, schemas } = banco.dados.conexao;
