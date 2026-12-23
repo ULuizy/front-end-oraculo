@@ -7,6 +7,7 @@ export const rotas = createRouter({
     { path: "/", component: Oraculo, meta: { titulo: "Oráculo" } },
     // baixada só quando alguém abre; o servidor confere quem pode ver os dados
     { path: "/admin", component: () => import("./paginas/Administracao.vue"), meta: { titulo: "Oráculo · Administração" } },
+    { path: "/empresa", component: () => import("./paginas/Empresa.vue"), meta: { titulo: "Oráculo · Empresa" } },
   ],
 });
 

@@ -31,7 +31,7 @@ function novaResposta() {
     texto: "",
     escrevendo: true,
     etapa: null, // o que está fazendo agora: { titulo, desde }
-    selo: null, // de onde veio: { tipo, rotulo, icone }
+    selos: [], // de onde veio, podem ser vários: { tipo, rotulo, icone }
     notas: [], // avisos que ficam antes do texto: { tipo, texto }
     memoria: [], // o que mudou na memória, depois do texto
     etapas: [], // para o "ver detalhes": { titulo, desde, ate }
@@ -46,7 +46,7 @@ function fecharEtapa(fala) {
 }
 
 function selar(fala, tipo, rotulo, icone) {
-  fala.selo ??= { tipo, rotulo, icone };
+  if (!fala.selos.some((selo) => selo.rotulo === rotulo)) fala.selos.push({ tipo, rotulo, icone });
 }
 
 function terminar(fala) {

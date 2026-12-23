@@ -2,8 +2,9 @@
 // saltos. O resto da tela usa só o que este arquivo exporta.
 
 import { AJUSTES, CORES, ESTADOS } from "./ajustes.js";
-import { desenharCeu } from "./ceu.js";
 import { abrirOnda, desenharEfeitos, ecoar, explodir, haEfeitos, prepararEfeitos } from "./efeitos.js";
+import { medirEstrelas, moverEstrelas, prepararEstrelas } from "./estrelas.js";
+import { medirNevoa, moverNevoa, prepararNevoa } from "./nevoa.js";
 import { moverNucleos } from "./nucleo.js";
 import { anotarPonteiro, paraOndeOlhar, piscar } from "./olhar.js";
 import { vida, viver } from "./vida.js";
@@ -60,6 +61,8 @@ function laco(agora) {
   viver(passo);
   piscar(agora, passo);
   moverNucleos(passo, paraOndeOlhar(agora));
+  moverNevoa(passo);
+  moverEstrelas(passo);
   desenharEfeitos(passo);
   agendar();
 }
@@ -75,14 +78,22 @@ function continuar() {
   if (!document.hidden) agendar(); // aba escondida não gasta nada
 }
 
-/** Liga a alma nas duas telas de desenho. Devolve a função que desliga tudo. */
-export function ligar(telaDoCeu, telaDosEfeitos) {
-  prepararEfeitos(telaDosEfeitos);
-  desenharCeu(telaDoCeu);
+/** Liga a alma nas telas do fundo: { nevoa, estrelas, efeitos }. Devolve a função que desliga tudo. */
+export function ligar({ nevoa, estrelas, efeitos }) {
+  for (const [tela, preparar] of [[nevoa, prepararNevoa], [estrelas, prepararEstrelas]]) {
+    preparar(tela);
+    // o Windows pode tirar a placa de vídeo do navegador por um instante; o céu se refaz
+    tela.addEventListener("webglcontextlost", (evento) => evento.preventDefault());
+    tela.addEventListener("webglcontextrestored", () => preparar(tela));
+  }
+  prepararEfeitos(efeitos);
   let espera;
   const redesenhar = () => {
     clearTimeout(espera);
-    espera = setTimeout(() => desenharCeu(telaDoCeu), ESPERA_DO_TAMANHO);
+    espera = setTimeout(() => {
+      medirNevoa();
+      medirEstrelas();
+    }, ESPERA_DO_TAMANHO);
   };
   const desligar = new AbortController();
   const opcoes = { signal: desligar.signal, passive: true };

@@ -30,4 +30,7 @@ dialog.vidro {
   border-radius: 20px; color: var(--texto); background: var(--vidro-forte);
 }
 dialog::backdrop { background: rgb(4 3 12 / .7); }
-dialog h2 { margin-bottom: 1rem; font: 500 1.35rem/1.2 var(--fonte-titulo); text-align: center; }
+dialog h2, .senha-provisoria h2 { margin-bottom: 1rem; font: 500 1.35rem/1.2 var(--fonte-titulo); text-align: center; }
+
+/* senha gerada pelo gestor: a pessoa cria a dela antes de entrar */
+.senha-provisoria { position: relative; z-index: 1; width: min(400px, calc(100% - 2rem)); margin: 12vh auto 0; padding: 1.75rem; border-radius: var(--raio); }

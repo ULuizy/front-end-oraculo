@@ -1,0 +1,27 @@
+/* Página Empresa: só o que o admin.css (mesma moldura) ainda não tem. */
+
+.admin {
+  .ao-inicio { justify-self: start; }
+  .selo-longo { height: auto; min-height: 22px; padding: .15rem .55rem; white-space: normal; overflow-wrap: anywhere; }
+
+  .escolha { display: flex; align-items: center; gap: .6rem; font-size: .9rem; }
+  .escolha input { width: 17px; height: 17px; accent-color: var(--ciano); }
+  .valores { grid-column: 1 / -1; resize: vertical; font-family: var(--fonte-mono); }
+  .acoes-da-pessoa { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+  .filtro { display: grid; gap: .7rem; min-width: 0; margin: 0; padding: .9rem; border: 1px solid var(--borda); border-radius: var(--raio); }
+  .filtro label { display: grid; gap: .3rem; min-width: 0; color: var(--texto-2); font-size: .8rem; }
+  .filtro .campo:not(textarea) { width: 100%; height: 38px; min-height: 38px; padding: 0 .7rem; font-size: .9rem; }
+  .lugar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: .6rem; }
+  .novo-funcionario { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+  .novo-funcionario label { flex-basis: 100%; font-size: .85rem; color: var(--texto-2); }
+  .novo-funcionario .campo { flex: 1 1 14rem; min-width: 0; }
+  .alcance { display: grid; gap: .2rem; font-size: .85rem; }
+  .alcance dt { margin-top: .5rem; color: var(--texto-3); font-size: .78rem; }
+  .alcance dd { margin: 0; display: grid; gap: .3rem; overflow-wrap: anywhere; }
+
+  @media (max-width: 760px) {
+    .tabela-de-pessoas :is(th, td):nth-child(4) { display: none; } /* a situação está na ficha */
+    .tabela-de-pessoas :is(th, td):nth-child(3) { display: table-cell; }
+  }
+}

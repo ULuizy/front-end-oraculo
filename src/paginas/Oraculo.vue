@@ -3,6 +3,7 @@
 import CeuDaAlma from "../componentes/CeuDaAlma.vue";
 import Chat from "../componentes/Chat.vue";
 import Entrada from "../componentes/Entrada.vue";
+import SenhaProvisoria from "../componentes/SenhaProvisoria.vue";
 import { conferirSessao, sessao } from "../estado/sessao.js";
 import "../estilos/alma.css";
 
@@ -12,7 +13,8 @@ conferirSessao();
 <template>
   <CeuDaAlma />
   <template v-if="sessao.conferida">
-    <Chat v-if="sessao.conta" :conta="sessao.conta" />
-    <Entrada v-else />
+    <Entrada v-if="!sessao.conta" />
+    <SenhaProvisoria v-else-if="sessao.conta.senha_provisoria" :aviso="sessao.conta.senha_provisoria" />
+    <Chat v-else :conta="sessao.conta" />
   </template>
 </template>

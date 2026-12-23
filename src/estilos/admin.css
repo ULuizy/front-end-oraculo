@@ -159,7 +159,7 @@
   .linha-de-campo .dica { grid-column: 1 / -1; font-size: .78rem; }
   .linha-de-campo > .botao-vidro:only-of-type:not(:first-child) { justify-self: start; }
   .gerar-senha { grid-column: 1 / -1; justify-self: start; }
-  .gerar-senha.confirmando { color: var(--ambar); border-color: rgb(242 196 109 / .55); background: rgb(242 196 109 / .08); }
+  .com-confirmacao.confirmando { color: var(--ambar); border-color: rgb(242 196 109 / .55); background: rgb(242 196 109 / .08); }
   .botao-vidro:disabled, .botao-luz:disabled, .campo:disabled { opacity: .45; cursor: not-allowed; }
 
   .senha-gerada {

@@ -1,5 +1,5 @@
-// O painel Núcleo: a alma (ALMA.md), as anotações (MEMORIA.md) e o que o Oráculo aprendeu.
-// Qualquer pessoa vê; só o administrador muda. Quem confere a permissão é o servidor.
+// O painel Núcleo: a alma e a memória da empresa (anotações), e o que o Oráculo aprendeu com a pessoa.
+// Todos da empresa veem; só o administrador muda. Quem confere a permissão é o servidor.
 
 import { reactive } from "vue";
 import { pedir } from "../api.js";

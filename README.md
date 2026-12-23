@@ -19,13 +19,13 @@ Para usar (usuários, servidor e túnel), veja "Chat pela web" em `E:\LLM\README
 ```
 index.html            a página vazia onde o Vue entra
 src/main.js           o começo de tudo
-src/rotas.js          "/" (chat) e "/admin" (administração)
+src/rotas.js          "/" (chat), "/admin" (administração) e "/empresa" (conta Empresa)
 src/api.js            conversa com o servidor
 src/texto.js          markdown simples, sem interpretar HTML
-src/paginas/          Oraculo.vue e Administracao.vue
-src/componentes/      as peças da tela; as da administração ficam em admin/
-src/estado/           os dados que as peças dividem: sessão, conversa, painel, administração, recado
-src/alma/             a íris e o céu: ajustes, olhar, núcleo, céu (parado) e efeitos
+src/paginas/          Oraculo.vue, Administracao.vue e Empresa.vue
+src/componentes/      as peças da tela; as da administração ficam em admin/ e as da conta Empresa em empresa/
+src/estado/           os dados que as peças dividem: sessão, conversa, painel, administração, empresa, recado
+src/alma/             a íris e o céu: ajustes, olhar, núcleo, névoa, estrelas e efeitos
 src/estilos/          CSS; comece pelo base.css (cores, medidas, vidro, botões)
 src/luz.js            a luz que segue o mouse nas bordas
 src/transicao.js      a viagem da íris entre as telas
@@ -43,8 +43,8 @@ Um arquivo `.vue` tem duas partes: `<script setup>` (o que a peça sabe e faz) e
 
 ## Regras
 
-- A tela não pode pesar: só a íris principal se mexe. Nada de `backdrop-filter`, de fundo animado nem
-  de animação sem fim; eles obrigam a placa de vídeo a redesenhar a tela inteira o tempo todo.
+- A tela não pode pesar: só a íris principal se mexe, e o céu é desenhado pela placa de vídeo (WebGL),
+  com a névoa bem pequena. Mudou o visual? Meça o uso da placa. Nada de `backdrop-filter` nem de animação CSS sem fim: pesam na placa de vídeo.
 - Texto entra por `{{ }}` ou `TextoRico`; nunca `v-html`.
 - Nada de CDN, fonte externa nem `style="..."` fixo: a proteção do servidor (CSP) bloqueia.
 - Com movimento reduzido no Windows a íris fica mais lenta, mas nunca parada.

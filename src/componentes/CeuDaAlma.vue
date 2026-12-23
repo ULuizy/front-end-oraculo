@@ -1,18 +1,20 @@
 <script setup>
-// O fundo do chat (uma imagem parada), a tela dos efeitos e as cores da íris.
+// O fundo do chat (névoa e estrelas), os efeitos e as cores da íris.
 import { onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 import { ligar } from "../alma/alma.js";
 
-const ceu = useTemplateRef("ceu");
+const nevoa = useTemplateRef("nevoa");
+const estrelas = useTemplateRef("estrelas");
 const efeitos = useTemplateRef("efeitos");
 let desligar;
 
-onMounted(() => (desligar = ligar(ceu.value, efeitos.value)));
+onMounted(() => (desligar = ligar({ nevoa: nevoa.value, estrelas: estrelas.value, efeitos: efeitos.value })));
 onBeforeUnmount(() => desligar());
 </script>
 
 <template>
-  <canvas ref="ceu" class="ceu" aria-hidden="true"></canvas>
+  <canvas ref="nevoa" class="ceu nevoa" aria-hidden="true"></canvas>
+  <canvas ref="estrelas" class="ceu estrelas" aria-hidden="true"></canvas>
   <div class="vinheta" aria-hidden="true"></div>
   <canvas ref="efeitos" class="ceu efeitos" aria-hidden="true"></canvas>
   <svg class="definicoes" width="0" height="0" aria-hidden="true" focusable="false">

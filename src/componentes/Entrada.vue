@@ -43,6 +43,10 @@ async function enviar() {
       <h1 class="marca-grande">Oráculo</h1>
       <p class="lema">pergunte aos seus dados</p>
       <form class="cartao vidro luz formulario" @submit.prevent="enviar">
+        <template v-if="criando"> <!-- antes do e-mail: depois das senhas, o Chrome não reconhece o usuário -->
+          <label for="convite">Código do convite</label>
+          <input id="convite" v-model="dados.convite" class="campo" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        </template>
         <label for="nome">E-mail</label>
         <input id="nome" ref="nome" v-model="dados.nome" class="campo" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         <label for="senha">Senha</label>
@@ -50,8 +54,6 @@ async function enviar() {
         <template v-if="criando">
           <label for="repetir">Repita a senha</label>
           <input id="repetir" v-model="dados.repetir" class="campo" type="password" autocomplete="new-password" required>
-          <label for="convite">Código do convite</label>
-          <input id="convite" v-model="dados.convite" class="campo" autocomplete="off" autocapitalize="none" spellcheck="false" required>
           <p class="dica">A senha precisa de pelo menos 10 caracteres.</p>
         </template>
         <button type="submit" class="botao-principal" :disabled="enviando">{{ criando ? "Criar conta" : "Entrar" }}</button>

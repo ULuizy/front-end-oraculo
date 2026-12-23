@@ -39,7 +39,9 @@ const temDetalhes = computed(() => !props.fala.escrevendo && !quieto.value && (p
   <li class="oraculo" :class="{ escrevendo: fala.escrevendo }">
     <NucleoDaAlma :principal="ultima" :parado="!ultima" />
     <div class="corpo-da-fala">
-      <span v-if="fala.selo" class="origem" :class="fala.selo.tipo"><Icone :nome="fala.selo.icone" />{{ fala.selo.rotulo }}</span>
+      <p v-if="fala.selos.length" class="origens">
+        <span v-for="selo in fala.selos" :key="selo.rotulo" class="origem" :class="selo.tipo"><Icone :nome="selo.icone" />{{ selo.rotulo }}</span>
+      </p>
       <p v-if="fala.etapa" class="estado">{{ estado }}</p>
       <p v-for="(nota, i) in fala.notas" :key="i" class="nota" :class="nota.tipo">{{ nota.texto }}</p>
       <TextoRico v-if="fala.texto" class="fala" :texto="fala.texto" />

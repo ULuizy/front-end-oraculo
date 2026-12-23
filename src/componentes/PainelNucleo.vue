@@ -42,7 +42,7 @@ watch(() => painel.aberto, async (aberto) => {
     <div v-if="dados" class="painel-rolagem">
       <section v-show="painel.aba === 'alma'" id="parte-alma" class="parte" role="tabpanel" aria-labelledby="aba-alma">
         <TextoEditavel :texto="dados.alma" nome="alma" :editavel="podeAlterar" :salvar="(texto) => mudarTexto('alma', texto)">
-          <p class="parte-intro">Quem o Oráculo é e como fala. É igual para todas as pessoas.</p>
+          <p class="parte-intro">Quem o Oráculo é e como fala com todas as pessoas de {{ dados.empresa }}.</p>
         </TextoEditavel>
       </section>
 
@@ -53,7 +53,7 @@ watch(() => painel.aberto, async (aberto) => {
             <option v-for="pessoa in dados.pessoas" :key="pessoa.usuario" :value="pessoa.usuario">{{ rotuloDaPessoa(pessoa) }}</option>
           </select>
         </div>
-        <p class="parte-intro">O que o Oráculo aprendeu com {{ dados.usuario }}.</p>
+        <p class="parte-intro">O que o Oráculo aprendeu com {{ dados.usuario }}. Os colegas não veem esta parte.</p>
 
         <div v-for="[grupo, titulo, tipo] in GRUPOS" :key="grupo">
           <h3 class="grupo-titulo">{{ titulo }} <span class="contagem">{{ dados[grupo].length }}</span></h3>
@@ -67,8 +67,8 @@ watch(() => painel.aberto, async (aberto) => {
 
         <div class="separador" aria-hidden="true"></div>
         <TextoEditavel :texto="dados.anotacoes" nome="anotações" :editavel="podeAlterar" :salvar="(texto) => mudarTexto('anotacoes', texto)">
-          <h3 class="grupo-titulo">Anotações</h3>
-          <template #intro><p class="parte-intro">Escritas à mão. Também são iguais para todas as pessoas.</p></template>
+          <h3 class="grupo-titulo">Memória da empresa</h3>
+          <template #intro><p class="parte-intro">Anotações escritas à mão, que todas as pessoas de {{ dados.empresa }} veem.</p></template>
         </TextoEditavel>
       </section>
     </div>
