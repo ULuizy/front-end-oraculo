@@ -1,12 +1,11 @@
 <script setup>
 import { computed, reactive, watch } from "vue";
-import BotaoComConfirmacao from "../componentes/BotaoComConfirmacao.vue";
 import { quando } from "../formatos.js";
 import BotoesDeSalvar from "./BotoesDeSalvar.vue";
-import { anunciar, falar } from "./estado.js";
+import { caminhoDe, enderecoDe, falar } from "./estado.js";
 import { usarFormulario } from "./formulario.js";
 
-const { id, estado, versao, empresas, tentar, lerEmpresas, salvar } = usarFormulario();
+const { id, estado, versao, empresas, lerEmpresas, salvar } = usarFormulario();
 const conta = computed(() => estado.registro);
 const campos = reactive({ email: "", empresa: "", nome: "", papel_empresa: false, ativa: true });
 
@@ -19,14 +18,9 @@ const criar = async () => {
 };
 const mudar = async () => {
   const { email, nome, papel_empresa, ativa } = campos;
-  const { id: novo } = await falar("/contas/salvar", { usuario: id, email, nome, papel_empresa, ativa });
+  const { id: novo } = await falar(`${caminhoDe("contas", id)}/salvar`, { email, nome, papel_empresa, ativa });
   return { id: novo, texto: `A conta “${novo}” foi modificada com sucesso.` };
 };
-const gerarSenha = () => tentar(async () => {
-  const { senha_nova } = await falar("/contas/senha", { usuario: id });
-  anunciar("A senha antiga deixou de valer. Senha para o próximo acesso:", senha_nova);
-  Object.assign(estado.registro, { senha_provisoria: true, sessao_aberta: false }); // o que foi digitado e não salvo fica
-});
 
 if (!id) lerEmpresas();
 </script>
@@ -57,7 +51,7 @@ if (!id) lerEmpresas();
       <div class="dj-linha">
         <span class="rotulo">Senha:</span>
         <span>{{ conta.senha_provisoria ? "Provisória: a pessoa ainda não criou a dela." : "Guardada de um jeito que ninguém consegue ler." }}</span>
-        <BotaoComConfirmacao icone="chave" :disabled="estado.ocupado || !conta.ativa" @confirmado="gerarSenha">Gerar senha nova</BotaoComConfirmacao>
+        <RouterLink :to="`${enderecoDe('contas', id)}/senha`">Mudar a senha</RouterLink>
       </div>
     </fieldset>
     <fieldset>
@@ -86,6 +80,6 @@ if (!id) lerEmpresas();
       </div>
     </fieldset>
     <p><RouterLink :to="{ path: '/admin/memorias', query: { q: id } }">Ver as memórias desta conta ({{ conta.memorias }})</RouterLink></p>
-    <BotoesDeSalvar :ocupado="estado.ocupado" :apagar="`/admin/contas/${encodeURIComponent(id)}/apagar`" />
+    <BotoesDeSalvar :ocupado="estado.ocupado" :apagar="`${enderecoDe('contas', id)}/apagar`" />
   </form>
 </template>

@@ -2,7 +2,7 @@
 import { computed, reactive, watch } from "vue";
 import { quando } from "../formatos.js";
 import BotoesDeSalvar from "./BotoesDeSalvar.vue";
-import { falar } from "./estado.js";
+import { caminhoDe, enderecoDe, falar } from "./estado.js";
 import { usarFormulario } from "./formulario.js";
 
 const { id, estado, versao, salvar } = usarFormulario();
@@ -12,15 +12,19 @@ const campos = reactive({ nome: "", ativa: true, alma: "", anotacoes: "" });
 watch(empresa, (lida) => lida && Object.assign(campos, { nome: lida.nome, ativa: lida.ativa, alma: lida.alma, anotacoes: lida.anotacoes }));
 watch(versao, () => (campos.nome = ""));
 
-const gravar = async () => {
-  const { id: novo } = await falar("/empresas/salvar", { ...campos, id: id ? Number(id) : null });
-  return { id: novo, texto: `A empresa “${campos.nome.trim()}” foi ${id ? "modificada" : "adicionada"} com sucesso.` };
+const criar = async () => {
+  const { id: novo } = await falar("/empresas/criar", { nome: campos.nome });
+  return { id: novo, texto: `A empresa “${campos.nome.trim()}” foi adicionada com sucesso.` };
+};
+const mudar = async () => {
+  await falar(`${caminhoDe("empresas", id)}/salvar`, campos);
+  return { texto: `A empresa “${campos.nome.trim()}” foi modificada com sucesso.` };
 };
 </script>
 
 <template>
   <p v-if="estado.erro" class="dj-erro" role="alert">{{ estado.erro }}</p>
-  <form v-if="!id || empresa" class="dj-formulario" @submit.prevent="salvar($event, gravar)">
+  <form v-if="!id || empresa" class="dj-formulario" @submit.prevent="salvar($event, id ? mudar : criar)">
     <fieldset>
       <div class="dj-linha"><label for="e-nome" class="obrigatorio">Nome:</label><input id="e-nome" v-model="campos.nome" maxlength="100" autocomplete="off" required></div>
       <template v-if="empresa">
@@ -40,6 +44,6 @@ const gravar = async () => {
         <RouterLink :to="{ path: '/admin/convites/novo', query: { empresa: id } }">Convidar para esta empresa</RouterLink>
       </p>
     </template>
-    <BotoesDeSalvar :ocupado="estado.ocupado" />
+    <BotoesDeSalvar :ocupado="estado.ocupado" :apagar="id && `${enderecoDe('empresas', id)}/apagar`" />
   </form>
 </template>

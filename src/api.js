@@ -1,6 +1,9 @@
 // A conversa com o servidor (FastAPI, em E:\LLM\app\api).
 
+import { corpoSelado, temSegredo } from "./selo.js";
+
 export const SEM_CONEXAO = "Não consegui falar com o Oráculo. Ele está ligado?";
+const SEM_CIFRA = "Por segurança, a senha só é enviada por um endereço https. Abra o Oráculo por ele.";
 
 /** A mensagem já vem em português, pronta para mostrar. */
 export class ErroDaApi extends Error {
@@ -10,8 +13,12 @@ export class ErroDaApi extends Error {
   }
 }
 
-/** GET sem corpo; POST com JSON quando há corpo. Erro do servidor vira ErroDaApi. */
+/** GET sem corpo; POST com JSON quando há corpo. Senha sai sempre cifrada. Erro do servidor vira ErroDaApi. */
 export async function chamar(caminho, corpo, sinal) {
+  if (temSegredo(corpo)) {
+    if (!globalThis.crypto?.subtle) throw new ErroDaApi(SEM_CIFRA); // nunca em texto puro
+    corpo = await corpoSelado(corpo, await pedir("/chave"));
+  }
   const opcoes = corpo && {
     method: "POST",
     headers: { "Content-Type": "application/json" },

@@ -2,7 +2,7 @@
 import { computed, reactive, watch } from "vue";
 import { quando } from "../formatos.js";
 import BotoesDeSalvar from "./BotoesDeSalvar.vue";
-import { falar } from "./estado.js";
+import { caminhoDe, enderecoDe, falar } from "./estado.js";
 import { usarFormulario } from "./formulario.js";
 
 const { id, estado, versao, salvar } = usarFormulario();
@@ -14,7 +14,7 @@ watch(memoria, (lida) => lida && Object.assign(campos, { conta: lida.conta, tipo
 watch(versao, () => (campos.texto = ""));
 
 const gravar = async () => {
-  const { mudancas } = await falar("/memorias/salvar", { ...campos, id: id ? Number(id) : null });
+  const { mudancas } = await (id ? falar(`${caminhoDe("memorias", id)}/salvar`, { texto: campos.texto }) : falar("/memorias/criar", campos));
   return { texto: `Pronto: ${mudancas.join(" · ")}.` };
 };
 </script>
@@ -40,6 +40,7 @@ const gravar = async () => {
       </div>
       <div v-if="memoria" class="dj-linha"><span class="rotulo">Guardada em:</span><span>{{ quando(memoria.criada_em) }}</span></div>
     </fieldset>
-    <BotoesDeSalvar v-if="!memoria?.esquecida_em" :ocupado="estado.ocupado" />
+    <BotoesDeSalvar v-if="!memoria?.esquecida_em" :ocupado="estado.ocupado" :apagar="id && `${enderecoDe('memorias', id)}/apagar`" />
+    <div v-else class="dj-salvar"><RouterLink :to="`${enderecoDe('memorias', id)}/apagar`" class="dj-botao perigo">Apagar</RouterLink></div>
   </form>
 </template>

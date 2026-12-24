@@ -17,7 +17,7 @@ export const painel = reactive({
 export async function lerPainel() {
   Object.assign(painel, { erro: "", desatualizado: false });
   try {
-    painel.dados = await pedir("/ia", {});
+    painel.dados = await pedir("/ia");
   } catch (erro) {
     if (!sessaoAcabou(erro)) painel.erro = erro.message;
   }

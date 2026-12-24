@@ -1,20 +1,35 @@
 <script setup>
 // A coluna da direita: cada filtro com as opções em links, como no Django.
-import { computed } from "vue";
+import { computed, ref } from "vue";
+import { falar } from "./estado.js";
 
 const props = defineProps({
   secao: { type: Object, required: true },
-  empresas: { type: Array, required: true },
+  empresa: { type: String, default: "" }, // o nome da escolhida
   escolhas: { type: Object, required: true }, // { filtro: valor }
 });
 const emitir = defineEmits(["escolher"]);
 const MUITAS = 12; // acima disso, a lista de empresas vira uma caixa de escolha
 
-const porEmpresa = computed(() => props.empresas.map(({ id, nome }) => [String(id), nome]));
+const empresas = ref(null); // [[numero, nome]], só depois que a pessoa pede para escolher
+const erro = ref("");
+
+const porEmpresa = computed(() => {
+  const escolhida = props.escolhas.empresa;
+  return empresas.value ?? (escolhida ? [[escolhida, props.empresa || `nº ${escolhida}`]] : []);
+});
 const grupos = computed(() => [
   ...props.secao.filtros,
   ...(props.secao.por_empresa ? [{ nome: "empresa", rotulo: "Empresa", opcoes: porEmpresa.value }] : []),
 ]);
+async function verEmpresas() {
+  try {
+    empresas.value = (await falar("/empresas/opcoes")).map(({ id, nome }) => [String(id), nome]);
+    erro.value = "";
+  } catch (falha) {
+    erro.value = falha.message;
+  }
+}
 const limpar = () => emitir("escolher", Object.fromEntries(Object.keys(props.escolhas).map((nome) => [nome, ""])));
 </script>
 
@@ -32,6 +47,8 @@ const limpar = () => emitir("escolher", Object.fromEntries(Object.keys(props.esc
           <button type="button" :aria-pressed="(escolhas[nome] ?? '') === valor" @click="emitir('escolher', { [nome]: valor })">{{ texto }}</button>
         </li>
       </ul>
+      <button v-if="nome === 'empresa' && !empresas" type="button" @click="verEmpresas">Escolher empresa…</button>
     </section>
+    <p v-if="erro" class="dj-erro" role="alert">{{ erro }}</p>
   </aside>
 </template>

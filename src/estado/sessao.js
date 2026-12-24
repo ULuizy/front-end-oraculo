@@ -38,8 +38,9 @@ export async function entrar(dados) {
   receber(await pedir("/entrar", dados));
 }
 
-export async function cadastrar(dados) {
-  receber(await pedir("/cadastrar", dados));
+/** "como": "empresa" (aberto, empresa nova) ou "convite" (entrar numa que já existe). */
+export async function cadastrar(como, dados) {
+  receber(await pedir(`/cadastrar/${como}`, dados));
 }
 
 export async function sair() {

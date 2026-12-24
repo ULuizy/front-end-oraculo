@@ -32,7 +32,7 @@ async function criarFuncionario() {
   }))) novo.value = "";
 }
 const convidar = () => mostrarCodigo("/convite", {}, ({ convite: valor, dias }) => ({
-  valor, tipo: "convite", explicacao: `Mande este código para o funcionário: ele escolhe "Criar conta" e a própria senha. Vale ${dias} dias, para uma pessoa, e não aparece de novo.`,
+  valor, tipo: "convite", explicacao: `Mande este código para o funcionário: na tela de entrada, ele clica em "Tenho um convite" e escolhe a própria senha. Vale ${dias} dias, para uma pessoa, e não aparece de novo.`,
 }));
 async function copiarCodigo() {
   avisar(await copiar(codigo.value.valor, codigo.value.tipo));

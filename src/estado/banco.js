@@ -68,7 +68,7 @@ export async function conectar() {
 }
 
 export async function desconectar() {
-  const resposta = await pedir("/desconectar");
+  const resposta = await pedir("/desconectar", {});
   if (!resposta) return;
   receber(resposta);
   avisar("Banco desconectado. A senha guardada foi apagada.");

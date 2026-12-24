@@ -2,7 +2,7 @@
 
 import { reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { anunciar, falar } from "./estado.js";
+import { anunciar, caminhoDe, falar } from "./estado.js";
 
 /** Os três botões do fim do formulário: qual foi clicado decide para onde ir. */
 export const DEPOIS = { lista: "lista", continuar: "continuar", outro: "outro" };
@@ -26,10 +26,10 @@ export function usarFormulario() {
     }
   }
 
-  const ler = () => tentar(async () => (estado.registro = await falar("/registro", { secao, id })));
+  const ler = () => tentar(async () => (estado.registro = await falar(caminhoDe(secao, id))));
 
   const empresas = ref([]); // só quem cria conta ou convite precisa escolher uma
-  const lerEmpresas = () => tentar(async () => (empresas.value = await falar("/empresas")));
+  const lerEmpresas = () => tentar(async () => (empresas.value = await falar("/empresas/opcoes?so_ativas=true")));
 
   /** "gravar" devolve { id, texto, segredo }: o id de depois, a frase da faixa e o que só aparece uma vez. */
   const salvar = (evento, gravar) => tentar(async () => {

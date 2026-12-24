@@ -44,14 +44,15 @@ export async function tentar(acao) {
 export async function carregar() {
   Object.assign(empresa, { dados: null, recusa: null, aberta: "", erro: "", estrutura: null });
   try {
-    empresa.dados = await pedir("/empresa", {});
+    empresa.dados = await pedir("/empresa");
   } catch (erro) {
     sessaoAcabou(erro); // "Ir para o chat" mostra a entrada
     empresa.recusa = erro;
   }
 }
 
-export const consultar = (caminho, corpo = {}) => tentar(() => pedir(`/empresa${caminho}`, corpo));
+/** Sem corpo, só lê. */
+export const consultar = (caminho, corpo) => tentar(() => pedir(`/empresa${caminho}`, corpo));
 
 /** Muda algo e troca os dados da página pelos novos. */
 export async function mudar(caminho, corpo, mensagem) {

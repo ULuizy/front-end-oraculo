@@ -1,20 +1,21 @@
 <script setup>
-// Entrar ou criar conta (com convite).
-import { onMounted, reactive, ref, useTemplateRef } from "vue";
+// Entrar, cadastrar uma empresa nova (aberto) ou entrar numa que já existe, com convite.
+import { computed, onMounted, reactive, ref, useTemplateRef } from "vue";
 import { cadastrar, entrar, sessao } from "../estado/sessao.js";
 import NucleoDaAlma from "./NucleoDaAlma.vue";
 import "../estilos/entrada.css";
 
-const criando = ref(false);
+const modo = ref("entrar"); // "entrar", "empresa" ou "convite"
+const criando = computed(() => modo.value !== "entrar");
 const enviando = ref(false);
 const erro = ref(sessao.aviso);
-const dados = reactive({ nome: "", senha: "", repetir: "", convite: "" });
+const dados = reactive({ nome: "", senha: "", repetir: "", empresa: "", convite: "" });
 const nome = useTemplateRef("nome");
 
 onMounted(() => nome.value.focus());
 
-function alternar() {
-  criando.value = !criando.value;
+function mudarPara(novo) {
+  modo.value = novo;
   erro.value = "";
 }
 
@@ -26,8 +27,8 @@ async function enviar() {
   erro.value = "";
   enviando.value = true;
   try {
-    const { nome, senha, convite } = dados;
-    await (criando.value ? cadastrar({ nome, senha, convite }) : entrar({ nome, senha }));
+    const { nome, senha } = dados;
+    await (criando.value ? cadastrar(modo.value, { nome, senha, [modo.value]: dados[modo.value] }) : entrar({ nome, senha }));
   } catch (falha) {
     erro.value = falha.message;
   } finally {
@@ -43,7 +44,12 @@ async function enviar() {
       <h1 class="marca-grande">Oráculo</h1>
       <p class="lema">pergunte aos seus dados</p>
       <form class="cartao vidro luz formulario" @submit.prevent="enviar">
-        <template v-if="criando"> <!-- antes do e-mail: depois das senhas, o Chrome não reconhece o usuário -->
+        <!-- antes do e-mail: depois das senhas, o Chrome não reconhece o usuário -->
+        <template v-if="modo === 'empresa'">
+          <label for="empresa">Nome da empresa</label>
+          <input id="empresa" v-model="dados.empresa" class="campo" autocomplete="organization" maxlength="100" required>
+        </template>
+        <template v-else-if="modo === 'convite'">
           <label for="convite">Código do convite</label>
           <input id="convite" v-model="dados.convite" class="campo" autocomplete="off" autocapitalize="none" spellcheck="false" required>
         </template>
@@ -56,9 +62,11 @@ async function enviar() {
           <input id="repetir" v-model="dados.repetir" class="campo" type="password" autocomplete="new-password" required>
           <p class="dica">A senha precisa de pelo menos 10 caracteres.</p>
         </template>
-        <button type="submit" class="botao-principal" :disabled="enviando">{{ criando ? "Criar conta" : "Entrar" }}</button>
+        <button type="submit" class="botao-principal" :disabled="enviando">{{ { entrar: "Entrar", empresa: "Criar conta da empresa", convite: "Criar conta" }[modo] }}</button>
         <p class="erro" role="alert">{{ erro }}</p>
-        <button type="button" class="link" @click="alternar">{{ criando ? "Já tenho conta" : "Criar conta" }}</button>
+        <button v-if="modo !== 'empresa'" type="button" class="link" @click="mudarPara('empresa')">Cadastrar minha empresa</button>
+        <button v-if="modo !== 'convite'" type="button" class="link" @click="mudarPara('convite')">Tenho um convite</button>
+        <button v-if="criando" type="button" class="link" @click="mudarPara('entrar')">Já tenho conta</button>
       </form>
     </div>
   </main>

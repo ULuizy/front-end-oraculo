@@ -13,8 +13,8 @@ export const admin = reactive({
 
 export const secaoDe = (nome) => admin.secoes.find((secao) => secao.nome === nome);
 
-/** Um pedido da administração. Se a sessão acabou, volta para a entrada. */
-export async function falar(caminho, corpo = {}) {
+/** Um pedido da administração: sem corpo, só lê. Se a sessão acabou, volta para a entrada. */
+export async function falar(caminho, corpo) {
   try {
     return await pedir(`/admin${caminho}`, corpo);
   } catch (erro) {
@@ -26,6 +26,18 @@ export async function falar(caminho, corpo = {}) {
 function receber(dados) {
   if (dados) Object.assign(admin, { eu: { email: dados.email }, secoes: dados.secoes });
   admin.conferido = true;
+}
+
+/** O endereço de um registro no servidor: /contas/ana%40x.com */
+export const caminhoDe = (secao, id) => `/${secao}/${encodeURIComponent(id)}`;
+
+/** E o da página dele na tela. */
+export const enderecoDe = (secao, id) => `/admin${caminhoDe(secao, id)}`;
+
+/** Apaga de verdade, um ou vários. Devolve a frase para anunciar. */
+export async function apagar(secao, ids, confirmacao) {
+  const { apagados } = await falar(`/${secao}/apagar`, { ids, confirmacao });
+  return `Pronto. Apagados: ${apagados} de ${ids.length}.`;
 }
 
 export async function conferir() {
