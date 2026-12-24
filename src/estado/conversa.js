@@ -6,7 +6,7 @@ import { chamar, eventos } from "../api.js";
 import { mudarDeCena } from "../transicao.js";
 import { painel } from "./painel.js";
 import { avisar } from "./recado.js";
-import { quandoSair, sessaoAcabou } from "./sessao.js";
+import { quandoSair, sessao, sessaoAcabou } from "./sessao.js";
 
 const SEM_BANCO = "Respondendo sem consultar o banco";
 const PESQUISOU = "Pesquisei na internet por:";
@@ -59,6 +59,9 @@ function terminar(fala) {
 
 // o que fazer com cada evento do servidor (veja app/api/transmissao.py)
 const AO_RECEBER = {
+  ia(_, nome) { // o modelo que está respondendo
+    if (sessao.conta) sessao.conta.ia = nome;
+  },
   etapa(fala, titulo) {
     fecharEtapa(fala);
     fala.etapa = { titulo, desde: Date.now() };

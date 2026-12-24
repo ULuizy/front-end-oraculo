@@ -18,6 +18,8 @@
   color: var(--ciano); font-size: .72rem; font-weight: 500; letter-spacing: .04em; white-space: nowrap;
   background: rgb(111 227 255 / .06);
 }
+.topo > .botao-vidro { flex: none; }
+.quem-responde { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* a linha da grade nunca cresce com o conteúdo: cada lado rola sozinho */
 .corpo {
@@ -172,6 +174,7 @@
   .oraculo { grid-template-columns: 28px 1fr; gap: .7rem; }
   .oraculo .lugar-da-alma { width: 28px; height: 28px; }
   .marca { letter-spacing: .24em; }
+  .so-leitura { display: none; } /* não cabem os dois: quem recebe os dados importa mais */
   .menu-de-comandos b { min-width: 4.75rem; }
   .menu-de-comandos li { flex-direction: column; gap: .1rem; }
 }

@@ -53,7 +53,8 @@ onMounted(irAoFim);
       <header class="topo">
         <button type="button" class="botao-vidro redondo so-celular" aria-label="Abrir menu" aria-controls="trilho" :aria-expanded="trilhoAberto" @click="trilhoAberto = true"><Icone nome="menu" /></button>
         <strong class="marca">Oráculo</strong>
-        <span class="selo-leitura" title="O Oráculo só lê os dados da empresa: nunca altera.">somente leitura</span>
+        <span class="selo-leitura so-leitura" title="O Oráculo só lê os dados da empresa: nunca altera.">somente leitura</span>
+        <span class="selo-leitura quem-responde" title="O modelo que responde agora. O local roda no servidor do Oráculo; um da nuvem recebe as perguntas e os dados consultados, com o token da sua empresa.">IA: {{ conta.ia }}</span>
       </header>
       <div class="corpo">
         <section class="palco">

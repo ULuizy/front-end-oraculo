@@ -1,7 +1,7 @@
 // A senha sai daqui já cifrada, num token que serve uma vez só: nem a aba Rede nem o serviço do túnel a veem.
 // O outro lado, com a explicação inteira: app/api/selo.py.
 
-export const SECRETOS = ["senha", "atual", "nova", "convite"]; // campos que nunca saem em texto puro
+export const SECRETOS = ["senha", "atual", "nova", "convite", "token"]; // campos que nunca saem em texto puro
 const USO = "oraculo senha v1";
 const CURVA = { name: "ECDH", namedCurve: "P-256" };
 
